@@ -86,3 +86,7 @@ id_ed25519
 firmware/sdkconfig
 firmware/sdkconfig.old
 firmware/managed_components/
+firmware/encoder-diagnostic/sdkconfig
+firmware/encoder-diagnostic/sdkconfig.old
+firmware/encoder-diagnostic/managed_components/
+firmware/encoder-diagnostic/build-disabled/

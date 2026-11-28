@@ -38,10 +38,58 @@ jobs:
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined firmware/tools/native_conformance.cpp -o artifacts/native-conformance 2>&1 | tee artifacts/native-build.log
           artifacts/native-conformance 2>&1 | tee artifacts/native-test.log
           sha256sum artifacts/native-conformance > artifacts/native-SHA256SUMS
+          g++ -std=c++17 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined firmware/tools/native_encoder_diagnostic.cpp -o artifacts/native-encoder-diagnostic 2>&1 | tee artifacts/diagnostic-native-build.log
+          artifacts/native-encoder-diagnostic 2>&1 | tee artifacts/diagnostic-native-test.log
+          sha256sum artifacts/native-encoder-diagnostic > artifacts/diagnostic-native-SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: native-conformance-${{ github.sha }}
+          path: artifacts/
+          retention-days: 7
+  encoder-diagnostic-compile-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: espressif/idf@sha256:045ae2f56f561c0a82d1db14ef0fb9a94e952eaf560d812d9c19c6fca936c211
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile separate encoder diagnostic architecture without live peripherals
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          . "$IDF_PATH/export.sh"
+          idf.py --version | tee artifacts/sdk-version.txt
+          git -C "$IDF_PATH" rev-parse HEAD | tee artifacts/sdk-commit.txt
+          xtensa-esp32-elf-g++ --version | tee artifacts/target-compiler.txt
+          idf.py -C firmware/encoder-diagnostic -DIDF_TARGET=esp32 build 2>&1 | tee artifacts/diagnostic-build.log
+          idf.py -C firmware/encoder-diagnostic size 2>&1 | tee artifacts/diagnostic-size.txt
+          cp firmware/encoder-diagnostic/build/*.map artifacts/
+          cp firmware/encoder-diagnostic/build/*.bin artifacts/
+          cp firmware/encoder-diagnostic/build/*.elf artifacts/
+          cp firmware/encoder-diagnostic/sdkconfig artifacts/sdkconfig
+          python3 - <<'PY'
+          from pathlib import Path
+          rows=[]
+          for p in Path('firmware/encoder-diagnostic/build').rglob('*.su'):
+              rows.append(str(p)+': '+p.read_text())
+          Path('artifacts/diagnostic-stack-usage.txt').write_text('\n'.join(rows))
+          if not rows:raise SystemExit('Missing compiler stack-usage evidence')
+          PY
+          printf '%s\n' 'CONFIG_QWP_ENCODER_DIAGNOSTIC_COMPILE_ONLY=n' > artifacts/disabled.defaults
+          if idf.py -C firmware/encoder-diagnostic -B build-disabled -DIDF_TARGET=esp32 -DSDKCONFIG="$GITHUB_WORKSPACE/artifacts/disabled.sdkconfig" -DSDKCONFIG_DEFAULTS="$GITHUB_WORKSPACE/artifacts/disabled.defaults" reconfigure > artifacts/disabled-mode.log 2>&1; then
+            echo 'Unexpected success with compile-only guard disabled'
+            exit 1
+          fi
+          grep -q 'Live encoder diagnostics are not implemented' artifacts/disabled-mode.log
+          sha256sum artifacts/*.bin artifacts/*.elf artifacts/*.map > artifacts/diagnostic-SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: encoder-diagnostic-compile-only-${{ github.sha }}
           path: artifacts/
           retention-days: 7
   esp32-compile-only:
