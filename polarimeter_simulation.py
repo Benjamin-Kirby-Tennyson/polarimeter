@@ -27,6 +27,7 @@ class PlantParameters:
     optical_offset_deg: float
     count_noise: int
     max_dt_s: float
+    external_mesh_sign: int = 1
 
     def __post_init__(self):
         for value in (self.gain_gearbox_deg_s, self.time_constant_s, self.external_ratio, self.max_dt_s):
@@ -42,8 +43,18 @@ class PlantParameters:
         if self.count_noise > 10000:
             raise ValueError("Excessive simulated noise")
         number(self.optical_offset_deg)
+        if type(self.external_mesh_sign) is not int or self.external_mesh_sign not in (-1,1):
+            raise ValueError("Invalid mechanical mesh sign")
         if type(self.encoder_direction) is not int or self.encoder_direction not in (-1, 1):
             raise ValueError("Invalid encoder sign")
+
+
+class FixtureNoise:
+    """Shared 32-bit LCG for reproducible Python/C++ fixtures, not sensor noise data."""
+    def __init__(self, seed=12):self.state=seed
+    def randint(self, low, high):
+        self.state=(1664525*self.state+1013904223)&0xffffffff
+        return low+self.state%(high-low+1)
 
 
 class MotorPlant:
@@ -81,7 +92,7 @@ class MotorPlant:
         new_velocity = number(target + (previous - target) * decay)
         new_angle = number(self.gearbox_angle_deg + target * dt_s + (previous - target) * p.time_constant_s * (1 - decay))
         self.gearbox_velocity_deg_s, self.gearbox_angle_deg = new_velocity, new_angle
-        ideal = self.gearbox_angle_deg / p.external_ratio
+        ideal = p.external_mesh_sign * self.gearbox_angle_deg / p.external_ratio
         half = p.backlash_qwp_deg / 2
         self.qwp_mechanical_deg = clip(self.qwp_mechanical_deg, ideal - half, ideal + half)
 
@@ -292,20 +303,25 @@ class SimulationHarness:
             elif abs(velocity) > p.velocity_band_deg_s and distance <= stopping_distance:
                 c.simulated_fault("TRAVEL_PREDICTED")
         if c.state == "RUNNING" and dt:
+            record=c.motion_record
+            if (record is None or record.boot_id!=c.boot_id or record.session_id!=c.session_id
+                    or record.arm_generation!=c.arm_generation or record.reference_epoch!=c._reference.epoch):
+                c.simulated_fault("SIMULATION_NUMERICAL")
+                raise ValueError("Immutable motion/reference mismatch")
             if self._generation != c.arm_generation:
                 self._generation, self._started_us = c.arm_generation, now_us
-                self.trajectory = PositionTrajectory(target=c.target_deg, speed=c.motion_limits[0],
-                    acceleration=c.motion_limits[1], initial_speed=c.feedback.velocity_deg_s,
+                self.trajectory = PositionTrajectory(target=record.target_deg, speed=record.speed_deg_s,
+                    acceleration=record.acceleration_deg_s2, initial_speed=c.feedback.velocity_deg_s,
                     velocity_band=p.velocity_band_deg_s, reversal_dwell_us=p.reversal_dwell_us,
                     position_band=p.position_band_deg, position_gain=p.position_gain_s_inv)
                 self._stall_since = None
                 self.pi.reset()
                 self.completed = False
             angle, velocity = c.feedback.angle_deg, c.feedback.velocity_deg_s
-            direction = 1 if c.target_deg > angle else -1
+            direction = 1 if record.target_deg > angle else -1
             distance = c.config["max_angle_deg"] - angle if direction > 0 else angle - c.config["min_angle_deg"]
             stopping_distance = velocity**2 / (2 * p.braking_deceleration_deg_s2) + p.travel_margin_deg
-            if c.target_deg != angle and distance <= p.travel_margin_deg:
+            if record.target_deg != angle and distance <= p.travel_margin_deg:
                 c.simulated_fault("TRAVEL_PREDICTED")
             elif c.consider_simulated_completion(position_band_deg=p.position_band_deg,
                     velocity_band_deg_s=p.velocity_band_deg_s, dwell_us=p.settle_us):
@@ -316,7 +332,7 @@ class SimulationHarness:
                     if self.trajectory.reset_pi:
                         self.pi.reset()
                     duty = self.pi.step(command, velocity, dt)
-                    c.output.set_duty(duty)
+                    c.output.set_duty(duty * self.plant.parameters.external_mesh_sign)
                 except (ValueError, ArithmeticError):
                     c.simulated_fault("SIMULATION_NUMERICAL")
                     self.pi.reset()

@@ -6,6 +6,9 @@ on:
       - 'firmware/**'
       - 'polarimeter_protocol.py'
       - 'polarimeter_controller.py'
+      - 'polarimeter_simulation.py'
+      - 'polarimeter_rotation.py'
+      - 'polarimeter_design.py'
       - '.github/workflows/offline-target.yml'
       - 'tests/test_target_contract.py'
   workflow_dispatch:
@@ -30,6 +33,7 @@ jobs:
           g++ --version | tee artifacts/native-compiler.txt
           python3 -B firmware/tools/generate_vectors.py
           python3 -B firmware/tools/generate_traces.py
+          python3 -B firmware/tools/generate_motion.py > artifacts/python-motion-report.json
           git diff --exit-code -- firmware/shared
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined firmware/tools/native_conformance.cpp -o artifacts/native-conformance 2>&1 | tee artifacts/native-build.log
           artifacts/native-conformance 2>&1 | tee artifacts/native-test.log

@@ -42,7 +42,9 @@ class Scenario:
         self.tick([self.message("CONFIGURE", config_generation="0", config=self.config)], heartbeat=False)
         if self.controller.state != "CONFIGURED":
             raise AssertionError(("Fixture failed to configure", self.controller.snapshot()))
+        for _ in range(max(4,math.ceil(20000/dt_us))):self.tick(heartbeat=False)
         self.controller.establish_reference(SimulatedReference("6" * 32, "3" * 32, 0, 0, direction))
+        for _ in range(max(4,math.ceil(20000/dt_us))):self.tick(heartbeat=False)
         self.tick([self.message("GET_STATUS")], heartbeat=False)
 
     def message(self, kind, **fields):

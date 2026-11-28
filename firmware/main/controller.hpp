@@ -4,6 +4,7 @@
 #include "encoder.hpp"
 #include <algorithm>
 #include <functional>
+#include <memory>
 #include <set>
 #include <vector>
 namespace qwp {
@@ -18,6 +19,12 @@ std::uint64_t arm=0,motion=0,time=0;
 };
 struct Cached {std::uint64_t rid;
 std::string bytes,outcome;
+};
+struct Motion {
+    std::string boot,session,reference;
+    std::uint64_t arm,request,duration;
+    double target,speed,acceleration,plateau_start,plateau_end,plateau_band;
+    bool scan;
 };
 struct Controller final {
     Controller(Policy p,EncoderPolicy readiness,std::string boot_identity,std::uint64_t identity_seed)
@@ -41,6 +48,7 @@ struct Controller final {
     std::deque<Cached> cache;
     std::deque<std::string> recent_ids;
     Terminal terminal,current_motion;
+    std::shared_ptr<const Motion> motion;
     std::vector<std::string> outcomes;
     bool add(std::uint64_t now,std::uint64_t delta,std::uint64_t& result)const{
         if(now>std::numeric_limits<std::uint64_t>::max()-delta)return false;
@@ -77,6 +85,7 @@ lease=end=0;
 challenge.clear();
 challenge_end=0;
 motion_id=0;
+motion.reset();
 hb=0;
 hb_bytes.clear();
         if(generation==std::numeric_limits<std::uint64_t>::max())faults.insert("COUNTER_OVERFLOW");
@@ -184,6 +193,8 @@ const int direction=c.target>angle?1:-1;
                     ||direction*(c.pend-angle)>direction*(c.target-angle))return "REJECTED";
             }
             if(!add(now,c.duration,end))return "REJECTED";
+            motion=std::make_shared<const Motion>(Motion{boot,session,encoder.reference->epoch,generation,c.rid,c.duration,
+                c.target,c.speed,c.acceleration,c.pstart,c.pend,c.pband,c.type=="SCAN"});
             motion_id=c.rid;
 state="RUNNING";
 logical_active=true;
@@ -265,37 +276,36 @@ if(!fresh(true))causes.insert("FEEDBACK");
 if(end&&now>=end)causes.insert("MOTION_DURATION");
         }
         if(fresh(true)&&!inside())causes.insert("TRAVEL_LIMIT");
-        for(const auto& cause:causes)fault(cause);
-        bool inhibited=!causes.empty();
-        if(event_count>8||rx_overflow){fault("RX_OVERFLOW");
-settle_terminal(now,false);
+        const auto session_snapshot=session;
+        const auto generation_snapshot=generation;
+        const auto heartbeat_seq_snapshot=hb;
+        const auto heartbeat_bytes_snapshot=hb_bytes;
+        const auto cache_snapshot=cache;
+        if(event_count>8||rx_overflow){
+            causes.insert("RX_OVERFLOW");
+            for(const auto& cause:causes)fault(cause);
+            settle_terminal(now,false);
 return;
         }
-        if(protocol_error){fault("PROTOCOL");
-inhibited=true;
-        }
-        // Snapshot eligible events before mutation; STOP/HELLO and stale-arm HB
-        // are excluded on BOTH sides of exact-byte ID conflict comparison.
+        if(protocol_error)causes.insert("PROTOCOL");
         std::vector<const Command*> eligible;
         for(const auto& c:batch){
-            if(c.type=="HELLO"||c.type=="STOP"||!scope(c)||(c.type=="HEARTBEAT"&&c.generation!=generation))continue;
-            if(c.rid==std::numeric_limits<std::uint64_t>::max()){fault("SEQUENCE_EXHAUSTED");
-inhibited=true;
-            }
+            if(c.type=="HELLO"||c.type=="STOP"||session_snapshot.empty()||c.boot!=boot||c.session!=session_snapshot
+                ||(c.type=="HEARTBEAT"&&c.generation!=generation_snapshot))continue;
+            if(c.rid==std::numeric_limits<std::uint64_t>::max())causes.insert("SEQUENCE_EXHAUSTED");
             bool conflict=false;
             for(const auto* old:eligible)if((old->type=="HEARTBEAT")== (c.type=="HEARTBEAT")&&old->rid==c.rid&&old->raw!=c.raw)conflict=true;
-            if(c.type!="HEARTBEAT"){for(const auto& old:cache)if(old.rid==c.rid&&old.bytes!=c.raw)conflict=true;
+            if(c.type!="HEARTBEAT"){for(const auto& old:cache_snapshot)if(old.rid==c.rid&&old.bytes!=c.raw)conflict=true;
             }
-            else if(c.heartbeat==hb&&!hb_bytes.empty()&&hb_bytes!=c.raw)conflict=true;
-            if(conflict){fault("ID_CONFLICT");
-inhibited=true;
-            }
+            else if(c.heartbeat==heartbeat_seq_snapshot&&!heartbeat_bytes_snapshot.empty()&&heartbeat_bytes_snapshot!=c.raw)conflict=true;
+            if(conflict)causes.insert("ID_CONFLICT");
             eligible.push_back(&c);
         }
-        if(generation==std::numeric_limits<std::uint64_t>::max()){fault("COUNTER_OVERFLOW");
-inhibited=true;
-        }
-        if(event_count>tx_capacity){fault("TX_OVERFLOW");
+        if(generation_snapshot==std::numeric_limits<std::uint64_t>::max())causes.insert("COUNTER_OVERFLOW");
+        if(event_count>tx_capacity)causes.insert("TX_OVERFLOW");
+        for(const auto& cause:causes)fault(cause);
+        bool inhibited=!causes.empty();
+        if(generation==std::numeric_limits<std::uint64_t>::max()&&!causes.count("COUNTER_OVERFLOW")){fault("COUNTER_OVERFLOW");
 inhibited=true;
         }
         for(const auto& c:batch)if(c.type=="STOP"){stop();
@@ -321,7 +331,9 @@ encoder.clear();
 tainted=exhausted=false;
 state=faults.empty()?"DISARMED":"FAULT";
                 const auto candidate=fresh_id();
-                if(candidate.empty()){fault("IDENTITY");hello_outcome="REJECTED";}
+                if(candidate.empty()){fault("IDENTITY");
+hello_outcome="REJECTED";
+                }
                 else{session=candidate;
 cache.clear();
 request_id=0;

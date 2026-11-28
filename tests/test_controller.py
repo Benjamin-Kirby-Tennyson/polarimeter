@@ -38,7 +38,12 @@ class ControllerTests(unittest.TestCase):
     def reference(self, zero=0):
         ref = SimulatedReference(f"{next(self.ids):032x}", self.controller.config["calibration_id"],
                                  self.controller.feedback.count, zero, 1)
+        if not self.controller._stationary():
+            self.now += 1
+            self.run_cycle()
         self.controller.establish_reference(ref)
+        self.now += 1
+        self.run_cycle()
 
     def message(self, kind, **fields):
         self.rid += 1
@@ -67,6 +72,8 @@ class ControllerTests(unittest.TestCase):
         self.run_cycle()
         result = self.run_cycle(self.message("CONFIGURE", config_generation="0", config=self.config))
         self.assertEqual(result[0]["outcome"], "ACCEPTED")
+        self.now += 1
+        self.run_cycle()
         self.reference()
         self.run_cycle(self.message("GET_STATUS"))
         self.assertIsNotNone(self.controller.challenge)
@@ -163,7 +170,7 @@ class ControllerTests(unittest.TestCase):
             self.now = t
             self.run_cycle()
         heartbeat = self.heartbeat(1, 180)
-        self.now = 102
+        self.now = self.controller.lease_end
         self.run_cycle(heartbeat)
         self.assertIn("LEASE_EXPIRED", self.controller.faults)
         self.assertIsNone(self.controller.lease_end)
@@ -172,8 +179,10 @@ class ControllerTests(unittest.TestCase):
         self.run_cycle(self.move(duration_us="40"))
         self.now = 20
         self.run_cycle(self.heartbeat(1, 120))
-        self.now = 42
-        self.run_cycle()
+        end = self.controller.motion_end
+        while self.now < end:
+            self.now = min(end, self.now+10)
+            self.run_cycle()
         self.assertIn("MOTION_DURATION", self.controller.faults)
         self.assertFalse(self.controller.output.active)
 
@@ -295,8 +304,9 @@ class ControllerTests(unittest.TestCase):
         challenge = self.controller.challenge[0]
         # Keep coherent samples flowing: isolate challenge expiry from the
         # independent encoder-gap fault at the same timestamp boundary.
-        while self.now < 102:
-            self.now = min(102, self.now + 10)
+        expiry = self.controller.challenge[1]
+        while self.now < expiry:
+            self.now = min(expiry, self.now + 10)
             self.run_cycle()
         arm = self.message("ARM", config_id=self.config["config_id"], challenge=challenge)
         self.assertEqual(self.run_cycle(arm)[0]["outcome"], "REJECTED")
@@ -362,7 +372,7 @@ class ControllerTests(unittest.TestCase):
     def test_simultaneous_timer_faults_are_all_latched(self):
         self.arm()
         self.run_cycle(self.move(duration_us="100"))
-        self.now = 102
+        self.now = max(self.controller.lease_end,self.controller.motion_end)+1
         self.run_cycle(feedback=False)
         self.assertTrue({"CONTROL_DEADLINE", "LEASE_EXPIRED", "FEEDBACK", "MOTION_DURATION"}
                         <= self.controller.faults)
@@ -497,6 +507,8 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(self.run_cycle(self.message("CLEAR_FAULT"))[0]["outcome"], "ACCEPTED")
         self.assertEqual(self.run_cycle(self.message("CONFIGURE", config_generation=str(self.controller.config_generation),
             config=self.config))[0]["outcome"], "ACCEPTED")
+        self.now += 1
+        self.run_cycle()
         self.run_cycle(self.message("GET_STATUS"))
         self.assertIsNotNone(self.controller.challenge)
 

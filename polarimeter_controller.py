@@ -156,6 +156,20 @@ class SimulatedOutput:
         self.duty = duty if self.active else 0.0
 
 
+@dataclass(frozen=True)
+class MotionRecord:
+    boot_id: str
+    session_id: str
+    arm_generation: int
+    request_id: str
+    reference_epoch: str
+    target_deg: float
+    speed_deg_s: float
+    acceleration_deg_s2: float
+    duration_us: int
+    plateau: tuple | None
+
+
 class OfflineController:
     mode = "SIMULATED"
     _base = {"v", "mode", "type", "request_id", "boot_id", "session_id"}
@@ -195,6 +209,7 @@ class OfflineController:
         self.target_deg = None
         self.motion_limits = self._settled_since = None
         self.motion_request_id = self.motion_kind = self.scan_plan = None
+        self.motion_record = None
         self._reference = self._encoder = self._stationary_since = None
         self._reference_epochs = deque(maxlen=32)
         self._encoder_window = deque(maxlen=128)
@@ -222,6 +237,7 @@ class OfflineController:
         self.target_deg = None
         self.motion_limits = self._settled_since = None
         self.motion_request_id = self.motion_kind = self.scan_plan = None
+        self.motion_record = None
         self._heartbeat_seq = 0
         self._heartbeat_payload = None
         if self.arm_generation == U64:
@@ -372,7 +388,10 @@ class OfflineController:
                * 360 / self.config["counts_per_qwp_rev"])  # Validate arithmetic before changing reference.
         self._reference_epochs.append(reference.epoch)
         self._reference, self.challenge = reference, None
-        self._derive(self._encoder, self.feedback.velocity_deg_s)
+        # Scale/sign/epoch changed: old velocity and dwell are not new evidence.
+        self._encoder_window.clear()
+        self._stationary_since = None
+        self._derive(self._encoder, None)
 
     def _schema(self, event):
         if type(event) is not FrameMessage:
@@ -479,6 +498,10 @@ class OfflineController:
             if self.config is None or candidate["calibration_id"] != self.config["calibration_id"]:
                 self._invalidate_reference()
             self.config = candidate
+            self._encoder_window.clear()
+            self._stationary_since = None
+            if self.feedback is not None:
+                self.feedback = replace(self.feedback, velocity_deg_s=None)
             self.config_generation += 1
             self.state = "CONFIGURED"
         elif kind == "ARM":
@@ -520,6 +543,9 @@ class OfflineController:
             self.target_deg = target
             self.motion_request_id, self.motion_kind = m["request_id"], kind
             self.motion_limits = (m["speed_deg_s"], m["acceleration_deg_s2"])
+            self.motion_record=MotionRecord(self.boot_id,self.session_id,self.arm_generation,m["request_id"],
+                self._reference.epoch,target,m["speed_deg_s"],m["acceleration_deg_s2"],
+                decimal(m["duration_us"],positive=True),self.scan_plan)
             self.state = "RUNNING"
             self.output.enable()  # Boolean model state only; not PWM or a motor command.
         elif kind == "DISARM":
@@ -560,7 +586,8 @@ class OfflineController:
         if self.state != "RUNNING":
             self._settled_since = None
             return False
-        if (not self._inside() or abs(self.feedback.angle_deg - self.target_deg) > position_band_deg
+        target=self.motion_record.target_deg if self.motion_record is not None else self.target_deg
+        if (not self._inside() or abs(self.feedback.angle_deg - target) > position_band_deg
                 or abs(self.feedback.velocity_deg_s) > velocity_band_deg_s):
             self._settled_since = None
             return False
@@ -704,51 +731,45 @@ class OfflineController:
         if (self._fresh(reference=True)
                 and not self.config["min_angle_deg"] <= self.feedback.angle_deg <= self.config["max_angle_deg"]):
             causes.add("TRAVEL_LIMIT")  # Also observe coasting after output inhibition.
-        for cause in sorted(causes):
-            self._fault(cause)
-            inhibited = True
-        if len(batch) > MAX_EVENTS or rx_overflow:
-            self._fault("RX_OVERFLOW")
+        # Entry identity/cache/heartbeat inputs are immutable during whole-batch
+        # classification. Fault causes are applied only after all eligible bytes
+        # have been compared; event ordering cannot change classification.
+        session_snapshot=(self.boot_id,self.session_id)
+        generation_snapshot=self.arm_generation
+        cache_snapshot=dict(self._cache)
+        heartbeat_snapshot=(self._heartbeat_seq,self._heartbeat_payload)
+        if len(batch)>MAX_EVENTS or rx_overflow:
+            causes.add("RX_OVERFLOW")
+            for cause in sorted(causes):self._fault(cause)
             return ()
-        parsed = []
+        parsed=[]
         for event in batch:
             try:
-                if isinstance(event, FrameError):
-                    raise ValueError(event.detail)
-                parsed.append((event, self._schema(event)))
-            except ValueError:
-                self._fault("PROTOCOL")
-                inhibited = True
-        # Discover payload conflicts for the entire batch before any enable.
-        seen = {}
-        for event, m in parsed:
-            kind = m["type"]
-            if kind in ("STOP", "HELLO") or not self._current_session(m):
-                continue
-            if kind == "HEARTBEAT" and decimal(m["arm_generation"]) != self.arm_generation:
-                continue  # Stale arm traffic is rejected without renewal or conflict fault.
-            rid = decimal(m["request_id"], positive=True)
-            if rid == U64:
-                self._fault("SEQUENCE_EXHAUSTED")
-                inhibited = True
-            key = ("heartbeat" if kind == "HEARTBEAT" else "request", rid)
-            prior = seen.get(key)
-            cached = self._cache.get(rid) if kind != "HEARTBEAT" else None
-            conflict = ((prior is not None and prior != event.payload)
-                        or (cached is not None and cached[0] != event.payload)
-                        or (kind == "HEARTBEAT" and decimal(m["heartbeat_seq"]) == self._heartbeat_seq
-                            and self._heartbeat_payload is not None and self._heartbeat_payload != event.payload))
-            if conflict:
-                self._fault("ID_CONFLICT")
-                inhibited = True
-            seen[key] = event.payload
-        if self.arm_generation == U64:
-            self._fault("COUNTER_OVERFLOW")
-            inhibited = True
-        # Reserve all replies before any lower-priority state mutation.
-        if len(batch) > tx_capacity:
-            self._fault("TX_OVERFLOW")
-            inhibited = True
+                if isinstance(event,FrameError):raise ValueError(event.detail)
+                parsed.append((event,self._schema(event)))
+            except ValueError:causes.add("PROTOCOL")
+        seen={}
+        for event,m in parsed:
+            kind=m["type"]
+            if kind in ("STOP","HELLO") or session_snapshot[1] is None or (m["boot_id"],m["session_id"])!=session_snapshot:continue
+            if kind=="HEARTBEAT" and decimal(m["arm_generation"])!=generation_snapshot:continue
+            rid=decimal(m["request_id"],positive=True)
+            if rid==U64:causes.add("SEQUENCE_EXHAUSTED")
+            key=("heartbeat" if kind=="HEARTBEAT" else "request",rid)
+            prior=seen.get(key)
+            cached=cache_snapshot.get(rid) if kind!="HEARTBEAT" else None
+            conflict=((prior is not None and prior!=event.payload)
+                or (cached is not None and cached[0]!=event.payload)
+                or (kind=="HEARTBEAT" and decimal(m["heartbeat_seq"])==heartbeat_snapshot[0]
+                    and heartbeat_snapshot[1] is not None and heartbeat_snapshot[1]!=event.payload))
+            if conflict:causes.add("ID_CONFLICT")
+            seen[key]=event.payload
+        if generation_snapshot==U64:causes.add("COUNTER_OVERFLOW")
+        if len(batch)>tx_capacity:causes.add("TX_OVERFLOW")
+        for cause in sorted(causes):self._fault(cause)
+        inhibited=bool(causes)
+        if self.arm_generation==U64 and "COUNTER_OVERFLOW" not in causes:
+            self._fault("COUNTER_OVERFLOW");inhibited=True
         stops = [(e, m) for e, m in parsed if m["type"] == "STOP"]
         if stops:
             for _ in stops:

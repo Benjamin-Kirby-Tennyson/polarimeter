@@ -1,6 +1,7 @@
 #pragma once
 #include "contracts.hpp"
 #include "endpoint.hpp"
+#include "motion_test.hpp"
 #include "../shared/vectors.hpp"
 #include "../shared/controller-traces.hpp"
 namespace qwp {
@@ -99,6 +100,10 @@ i<9;
 result.passed+=traces.passed;
 result.failed+=traces.failed;
     if(!result.first_failure)result.first_failure=traces.first_failure;
+    const auto motion=motion_conformance();
+    result.passed+=motion.passed;
+result.failed+=motion.failed;
+    if(!result.first_failure)result.first_failure=motion.first_failure;
     return result;
 }
 } // namespace qwp

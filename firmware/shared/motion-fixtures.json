@@ -1,0 +1,1550 @@
+[
+  {
+    "name": "forward",
+    "fixture": {
+      "name": "forward",
+      "direction": 1
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 0,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": 1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": 180,
+      "plateau_end_deg": 900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "STOPPED",
+    "terminal": "COMPLETED",
+    "terminal_time_us": 38535000,
+    "mean_speed": 30.0,
+    "speed_ripple": 0.0,
+    "position_error": -0.06666667,
+    "max_motor_duty": 0.14422667,
+    "saturated_cycles": 0,
+    "coast_deg": 0.00217543,
+    "faults": [],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": -0.02412,
+        "truth": 0.0,
+        "integral": 0.00252
+      },
+      {
+        "time": 500000,
+        "angle": 4.63333333,
+        "velocity": 23.33333333,
+        "duty": -0.12185333,
+        "truth": 4.62551082,
+        "integral": 0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": 19.2,
+        "velocity": 29.16666667,
+        "duty": -0.13,
+        "truth": 19.20621307,
+        "integral": 0.12
+      },
+      {
+        "time": 1500000,
+        "angle": 34.2,
+        "velocity": 30.0,
+        "duty": -0.12,
+        "truth": 34.20775033,
+        "integral": 0.12
+      },
+      {
+        "time": 2000000,
+        "angle": 49.2,
+        "velocity": 30.0,
+        "duty": -0.12,
+        "truth": 49.20666096,
+        "integral": 0.12
+      },
+      {
+        "time": 5000000,
+        "angle": 139.2,
+        "velocity": 30.0,
+        "duty": -0.12,
+        "truth": 139.2067,
+        "integral": 0.12
+      },
+      {
+        "time": 10000000,
+        "angle": 289.2,
+        "velocity": 30.0,
+        "duty": -0.12,
+        "truth": 289.2067,
+        "integral": 0.12
+      }
+    ]
+  },
+  {
+    "name": "reverse",
+    "fixture": {
+      "name": "reverse",
+      "direction": -1
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 0,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": -1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": -180,
+      "plateau_end_deg": -900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "STOPPED",
+    "terminal": "COMPLETED",
+    "terminal_time_us": 38535000,
+    "mean_speed": -30.0,
+    "speed_ripple": 0.0,
+    "position_error": 0.06666667,
+    "max_motor_duty": 0.14422667,
+    "saturated_cycles": 0,
+    "coast_deg": -0.00217543,
+    "faults": [],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": 0.02412,
+        "truth": 0.0,
+        "integral": -0.00252
+      },
+      {
+        "time": 500000,
+        "angle": -4.63333333,
+        "velocity": -23.33333333,
+        "duty": 0.12185333,
+        "truth": -4.62551082,
+        "integral": -0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": -19.2,
+        "velocity": -29.16666667,
+        "duty": 0.13,
+        "truth": -19.20621307,
+        "integral": -0.12
+      },
+      {
+        "time": 1500000,
+        "angle": -34.2,
+        "velocity": -30.0,
+        "duty": 0.12,
+        "truth": -34.20775033,
+        "integral": -0.12
+      },
+      {
+        "time": 2000000,
+        "angle": -49.2,
+        "velocity": -30.0,
+        "duty": 0.12,
+        "truth": -49.20666096,
+        "integral": -0.12
+      },
+      {
+        "time": 5000000,
+        "angle": -139.2,
+        "velocity": -30.0,
+        "duty": 0.12,
+        "truth": -139.2067,
+        "integral": -0.12
+      },
+      {
+        "time": 10000000,
+        "angle": -289.2,
+        "velocity": -30.0,
+        "duty": 0.12,
+        "truth": -289.2067,
+        "integral": -0.12
+      }
+    ]
+  },
+  {
+    "name": "load",
+    "fixture": {
+      "name": "load",
+      "direction": 1,
+      "load": 0.3
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 0,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": 1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": 180,
+      "plateau_end_deg": 900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "STOPPED",
+    "terminal": "COMPLETED",
+    "terminal_time_us": 38660000,
+    "mean_speed": 30.0,
+    "speed_ripple": 0.0,
+    "position_error": -0.06666667,
+    "max_motor_duty": 0.43,
+    "saturated_cycles": 0,
+    "coast_deg": -73.92024749,
+    "faults": [],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": -0.02412,
+        "truth": 0.0,
+        "integral": 0.00252
+      },
+      {
+        "time": 500000,
+        "angle": 4.63333333,
+        "velocity": 23.33333333,
+        "duty": -0.12185333,
+        "truth": 4.62551082,
+        "integral": 0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": 19.2,
+        "velocity": 29.16666667,
+        "duty": -0.13,
+        "truth": 19.19819975,
+        "integral": 0.12
+      },
+      {
+        "time": 1500000,
+        "angle": 30.65,
+        "velocity": 29.16666667,
+        "duty": -0.41333333,
+        "truth": 30.64639566,
+        "integral": 0.40333333
+      },
+      {
+        "time": 2000000,
+        "angle": 45.45,
+        "velocity": 29.16666667,
+        "duty": -0.43,
+        "truth": 45.45700657,
+        "integral": 0.42
+      },
+      {
+        "time": 5000000,
+        "angle": 135.45,
+        "velocity": 30.0,
+        "duty": -0.42,
+        "truth": 135.4567,
+        "integral": 0.42
+      },
+      {
+        "time": 10000000,
+        "angle": 285.45,
+        "velocity": 30.0,
+        "duty": -0.42,
+        "truth": 285.4567,
+        "integral": 0.42
+      }
+    ]
+  },
+  {
+    "name": "saturation",
+    "fixture": {
+      "name": "saturation",
+      "direction": 1,
+      "load": 0.75
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 0,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": 1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": 180,
+      "plateau_end_deg": 900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "FAULT",
+    "terminal": "FAULT",
+    "terminal_time_us": 45075000,
+    "mean_speed": 8.26547044,
+    "speed_ripple": 0.83333333,
+    "position_error": -700.35,
+    "max_motor_duty": 0.8,
+    "saturated_cycles": 737,
+    "coast_deg": -191.73722998,
+    "faults": [
+      "MOTION_DURATION"
+    ],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": -0.02412,
+        "truth": 0.0,
+        "integral": 0.00252
+      },
+      {
+        "time": 500000,
+        "angle": 4.63333333,
+        "velocity": 23.33333333,
+        "duty": -0.12185333,
+        "truth": 4.62551082,
+        "integral": 0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": 19.18333333,
+        "velocity": 28.33333333,
+        "duty": -0.14033333,
+        "truth": 19.18433054,
+        "integral": 0.12033333
+      },
+      {
+        "time": 1500000,
+        "angle": 19.7,
+        "velocity": 6.66666667,
+        "duty": -0.79066667,
+        "truth": 19.69347487,
+        "integral": 0.51066667
+      },
+      {
+        "time": 2000000,
+        "angle": 23.61666667,
+        "velocity": 8.33333333,
+        "duty": -0.79733333,
+        "truth": 23.62293601,
+        "integral": 0.53733333
+      },
+      {
+        "time": 5000000,
+        "angle": 48.41666667,
+        "velocity": 8.33333333,
+        "duty": -0.79733333,
+        "truth": 48.41895388,
+        "integral": 0.53733333
+      },
+      {
+        "time": 10000000,
+        "angle": 89.75,
+        "velocity": 8.33333333,
+        "duty": -0.79733333,
+        "truth": 89.74552639,
+        "integral": 0.53733333
+      }
+    ]
+  },
+  {
+    "name": "backlash",
+    "fixture": {
+      "name": "backlash",
+      "direction": 1,
+      "backlash": 1
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 1,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": 1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": 180,
+      "plateau_end_deg": 900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "STOPPED",
+    "terminal": "COMPLETED",
+    "terminal_time_us": 38535000,
+    "mean_speed": 30.0,
+    "speed_ripple": 0.0,
+    "position_error": -0.06666667,
+    "max_motor_duty": 0.14422667,
+    "saturated_cycles": 0,
+    "coast_deg": 0.00217543,
+    "faults": [],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": -0.02412,
+        "truth": 0.0,
+        "integral": 0.00252
+      },
+      {
+        "time": 500000,
+        "angle": 4.63333333,
+        "velocity": 23.33333333,
+        "duty": -0.12185333,
+        "truth": 4.12551082,
+        "integral": 0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": 19.2,
+        "velocity": 29.16666667,
+        "duty": -0.13,
+        "truth": 18.70621307,
+        "integral": 0.12
+      },
+      {
+        "time": 1500000,
+        "angle": 34.2,
+        "velocity": 30.0,
+        "duty": -0.12,
+        "truth": 33.70775033,
+        "integral": 0.12
+      },
+      {
+        "time": 2000000,
+        "angle": 49.2,
+        "velocity": 30.0,
+        "duty": -0.12,
+        "truth": 48.70666096,
+        "integral": 0.12
+      },
+      {
+        "time": 5000000,
+        "angle": 139.2,
+        "velocity": 30.0,
+        "duty": -0.12,
+        "truth": 138.7067,
+        "integral": 0.12
+      },
+      {
+        "time": 10000000,
+        "angle": 289.2,
+        "velocity": 30.0,
+        "duty": -0.12,
+        "truth": 288.7067,
+        "integral": 0.12
+      }
+    ]
+  },
+  {
+    "name": "reverse-backlash",
+    "fixture": {
+      "name": "reverse-backlash",
+      "direction": -1,
+      "backlash": 1
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 1,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": -1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": -180,
+      "plateau_end_deg": -900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "STOPPED",
+    "terminal": "COMPLETED",
+    "terminal_time_us": 38535000,
+    "mean_speed": -30.0,
+    "speed_ripple": 0.0,
+    "position_error": 0.06666667,
+    "max_motor_duty": 0.14422667,
+    "saturated_cycles": 0,
+    "coast_deg": -0.00217543,
+    "faults": [],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": 0.02412,
+        "truth": 0.0,
+        "integral": -0.00252
+      },
+      {
+        "time": 500000,
+        "angle": -4.63333333,
+        "velocity": -23.33333333,
+        "duty": 0.12185333,
+        "truth": -4.12551082,
+        "integral": -0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": -19.2,
+        "velocity": -29.16666667,
+        "duty": 0.13,
+        "truth": -18.70621307,
+        "integral": -0.12
+      },
+      {
+        "time": 1500000,
+        "angle": -34.2,
+        "velocity": -30.0,
+        "duty": 0.12,
+        "truth": -33.70775033,
+        "integral": -0.12
+      },
+      {
+        "time": 2000000,
+        "angle": -49.2,
+        "velocity": -30.0,
+        "duty": 0.12,
+        "truth": -48.70666096,
+        "integral": -0.12
+      },
+      {
+        "time": 5000000,
+        "angle": -139.2,
+        "velocity": -30.0,
+        "duty": 0.12,
+        "truth": -138.7067,
+        "integral": -0.12
+      },
+      {
+        "time": 10000000,
+        "angle": -289.2,
+        "velocity": -30.0,
+        "duty": 0.12,
+        "truth": -288.7067,
+        "integral": -0.12
+      }
+    ]
+  },
+  {
+    "name": "noise",
+    "fixture": {
+      "name": "noise",
+      "direction": 1,
+      "noise": 40
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 0,
+      "optical_offset_deg": 5,
+      "count_noise": 40,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": 1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": 180,
+      "plateau_end_deg": 900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "FAULT",
+    "terminal": "FAULT",
+    "terminal_time_us": 1040000,
+    "mean_speed": null,
+    "speed_ripple": null,
+    "position_error": -1059.36666667,
+    "max_motor_duty": 0.774,
+    "saturated_cycles": 0,
+    "coast_deg": 5.77652104,
+    "faults": [
+      "OVERSPEED"
+    ],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": -0.02412,
+        "truth": 0.0,
+        "integral": 0.00252
+      },
+      {
+        "time": 500000,
+        "angle": 4.63333333,
+        "velocity": 23.33333333,
+        "duty": -0.12185333,
+        "truth": 4.62551082,
+        "integral": 0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": 19.6,
+        "velocity": 49.16666667,
+        "duty": 0.118,
+        "truth": 19.20621307,
+        "integral": 0.112
+      },
+      {
+        "time": 1500000,
+        "angle": 25.83333333,
+        "velocity": 17.5,
+        "duty": 0.0,
+        "truth": 26.07568122,
+        "integral": 0.0
+      },
+      {
+        "time": 2000000,
+        "angle": 25.98333333,
+        "velocity": -40.83333333,
+        "duty": 0.0,
+        "truth": 26.19876173,
+        "integral": 0.0
+      }
+    ]
+  },
+  {
+    "name": "stall",
+    "fixture": {
+      "name": "stall",
+      "direction": 1,
+      "stall": true
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 0,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": 1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": 180,
+      "plateau_end_deg": 900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "FAULT",
+    "terminal": "FAULT",
+    "terminal_time_us": 1595000,
+    "mean_speed": null,
+    "speed_ripple": null,
+    "position_error": -1060.95,
+    "max_motor_duty": 0.798,
+    "saturated_cycles": 0,
+    "coast_deg": 0.0,
+    "faults": [
+      "STALL"
+    ],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": -0.02412,
+        "truth": 0.0,
+        "integral": 0.00252
+      },
+      {
+        "time": 500000,
+        "angle": 4.63333333,
+        "velocity": 23.33333333,
+        "duty": -0.12185333,
+        "truth": 4.62551082,
+        "integral": 0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": 19.05,
+        "velocity": 21.66666667,
+        "duty": -0.223,
+        "truth": 19.05594556,
+        "integral": 0.123
+      },
+      {
+        "time": 1500000,
+        "angle": 19.05,
+        "velocity": 0.0,
+        "duty": -0.798,
+        "truth": 19.05594556,
+        "integral": 0.438
+      },
+      {
+        "time": 2000000,
+        "angle": 19.05,
+        "velocity": 0.0,
+        "duty": 0.0,
+        "truth": 19.05594556,
+        "integral": 0.0
+      }
+    ]
+  },
+  {
+    "name": "stop",
+    "fixture": {
+      "name": "stop",
+      "direction": 1,
+      "action": "STOP"
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 0,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": 1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": 180,
+      "plateau_end_deg": 900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "STOPPED",
+    "terminal": "CANCELLED",
+    "terminal_time_us": 1500000,
+    "mean_speed": null,
+    "speed_ripple": null,
+    "position_error": -1045.8,
+    "max_motor_duty": 0.14422667,
+    "saturated_cycles": 0,
+    "coast_deg": 3.60008411,
+    "faults": [],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": -0.02412,
+        "truth": 0.0,
+        "integral": 0.00252
+      },
+      {
+        "time": 500000,
+        "angle": 4.63333333,
+        "velocity": 23.33333333,
+        "duty": -0.12185333,
+        "truth": 4.62551082,
+        "integral": 0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": 19.2,
+        "velocity": 29.16666667,
+        "duty": -0.13,
+        "truth": 19.20621307,
+        "integral": 0.12
+      },
+      {
+        "time": 1500000,
+        "angle": 34.2,
+        "velocity": 30.0,
+        "duty": 0.0,
+        "truth": 34.20775033,
+        "integral": 0.0
+      },
+      {
+        "time": 2000000,
+        "angle": 37.75,
+        "velocity": 0.0,
+        "duty": 0.0,
+        "truth": 37.7528714,
+        "integral": 0.0
+      }
+    ]
+  },
+  {
+    "name": "reset",
+    "fixture": {
+      "name": "reset",
+      "direction": 1,
+      "action": "HELLO"
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 0,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": 1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": 180,
+      "plateau_end_deg": 900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "DISARMED",
+    "terminal": null,
+    "terminal_time_us": 1500000,
+    "mean_speed": null,
+    "speed_ripple": null,
+    "position_error": null,
+    "max_motor_duty": 0.14422667,
+    "saturated_cycles": 0,
+    "coast_deg": 3.60008411,
+    "faults": [],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": -0.02412,
+        "truth": 0.0,
+        "integral": 0.00252
+      },
+      {
+        "time": 500000,
+        "angle": 4.63333333,
+        "velocity": 23.33333333,
+        "duty": -0.12185333,
+        "truth": 4.62551082,
+        "integral": 0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": 19.2,
+        "velocity": 29.16666667,
+        "duty": -0.13,
+        "truth": 19.20621307,
+        "integral": 0.12
+      },
+      {
+        "time": 1500000,
+        "angle": null,
+        "velocity": null,
+        "duty": 0.0,
+        "truth": 34.20775033,
+        "integral": 0.0
+      },
+      {
+        "time": 2000000,
+        "angle": null,
+        "velocity": 0.0,
+        "duty": 0.0,
+        "truth": 37.7528714,
+        "integral": 0.0
+      }
+    ]
+  },
+  {
+    "name": "lease",
+    "fixture": {
+      "name": "lease",
+      "direction": 1,
+      "lease_loss": true
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 0,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": 1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": 180,
+      "plateau_end_deg": 900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "FAULT",
+    "terminal": "FAULT",
+    "terminal_time_us": 1650000,
+    "mean_speed": null,
+    "speed_ripple": null,
+    "position_error": -1041.3,
+    "max_motor_duty": 0.14422667,
+    "saturated_cycles": 0,
+    "coast_deg": 3.59985595,
+    "faults": [
+      "LEASE_EXPIRED"
+    ],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": -0.02412,
+        "truth": 0.0,
+        "integral": 0.00252
+      },
+      {
+        "time": 500000,
+        "angle": 4.63333333,
+        "velocity": 23.33333333,
+        "duty": -0.12185333,
+        "truth": 4.62551082,
+        "integral": 0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": 19.2,
+        "velocity": 29.16666667,
+        "duty": -0.13,
+        "truth": 19.20621307,
+        "integral": 0.12
+      },
+      {
+        "time": 1500000,
+        "angle": 34.2,
+        "velocity": 30.0,
+        "duty": -0.12,
+        "truth": 34.20775033,
+        "integral": 0.12
+      },
+      {
+        "time": 2000000,
+        "angle": 42.11666667,
+        "velocity": 1.66666667,
+        "duty": 0.0,
+        "truth": 42.1118514,
+        "integral": 0.0
+      }
+    ]
+  },
+  {
+    "name": "feedback",
+    "fixture": {
+      "name": "feedback",
+      "direction": 1,
+      "feedback_loss": true
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 0,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": 1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": 180,
+      "plateau_end_deg": 900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "FAULT",
+    "terminal": "FAULT",
+    "terminal_time_us": 1500000,
+    "mean_speed": null,
+    "speed_ripple": null,
+    "position_error": null,
+    "max_motor_duty": 0.14422667,
+    "saturated_cycles": 0,
+    "coast_deg": 3.60008411,
+    "faults": [
+      "FEEDBACK"
+    ],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": -0.02412,
+        "truth": 0.0,
+        "integral": 0.00252
+      },
+      {
+        "time": 500000,
+        "angle": 4.63333333,
+        "velocity": 23.33333333,
+        "duty": -0.12185333,
+        "truth": 4.62551082,
+        "integral": 0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": 19.2,
+        "velocity": 29.16666667,
+        "duty": -0.13,
+        "truth": 19.20621307,
+        "integral": 0.12
+      },
+      {
+        "time": 1500000,
+        "angle": null,
+        "velocity": null,
+        "duty": 0.0,
+        "truth": 34.20775033,
+        "integral": 0.0
+      },
+      {
+        "time": 2000000,
+        "angle": null,
+        "velocity": null,
+        "duty": 0.0,
+        "truth": 37.7528714,
+        "integral": 0.0
+      }
+    ]
+  },
+  {
+    "name": "missed-tick",
+    "fixture": {
+      "name": "missed-tick",
+      "direction": 1,
+      "missed": true
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 0,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": 1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": 180,
+      "plateau_end_deg": 900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "FAULT",
+    "terminal": null,
+    "terminal_time_us": 1530000,
+    "mean_speed": null,
+    "speed_ripple": null,
+    "position_error": -1045.95,
+    "max_motor_duty": 0.14422667,
+    "saturated_cycles": 0,
+    "coast_deg": 3.6001245,
+    "faults": [
+      "SIMULATION_NUMERICAL"
+    ],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": -0.02412,
+        "truth": 0.0,
+        "integral": 0.00252
+      },
+      {
+        "time": 500000,
+        "angle": 4.63333333,
+        "velocity": 23.33333333,
+        "duty": -0.12185333,
+        "truth": 4.62551082,
+        "integral": 0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": 19.2,
+        "velocity": 29.16666667,
+        "duty": -0.13,
+        "truth": 19.20621307,
+        "integral": 0.12
+      }
+    ]
+  },
+  {
+    "name": "overspeed",
+    "fixture": {
+      "name": "overspeed",
+      "direction": 1,
+      "overspeed": true
+    },
+    "assumption": "ASSUMED_INSTALLED_SIMULATION",
+    "design": {
+      "label": "ASSUMED_INSTALLED_SIMULATION",
+      "driver_teeth": 60,
+      "driven_teeth": 36,
+      "module_mm": 1.5,
+      "pressure_deg": 20,
+      "face_mm": 8,
+      "center_mm": 72,
+      "driver_axis_mm": 56,
+      "qwp_axis_mm": 40,
+      "external_mesh_sign": -1
+    },
+    "plant": {
+      "gain_gearbox_deg_s": 180,
+      "time_constant_s": 0.12,
+      "counts_per_gearbox_rev": 36000,
+      "external_ratio": 0.6,
+      "encoder_direction": 1,
+      "friction_duty": 0.02,
+      "backlash_qwp_deg": 0,
+      "optical_offset_deg": 5,
+      "count_noise": 0,
+      "max_dt_s": 0.02,
+      "external_mesh_sign": -1
+    },
+    "config": {
+      "config_id": "88888888888888888888888888888888",
+      "calibration_id": "99999999999999999999999999999999",
+      "counts_per_qwp_rev": 21600.0,
+      "max_speed_deg_s": 60,
+      "max_acceleration_deg_s2": 100,
+      "min_angle_deg": -1800,
+      "max_angle_deg": 1800
+    },
+    "plan": {
+      "end_deg": 1080,
+      "speed_deg_s": 30,
+      "acceleration_deg_s2": 60,
+      "duration_us": "45000000",
+      "plateau_start_deg": 180,
+      "plateau_end_deg": 900,
+      "plateau_speed_band_deg_s": 1
+    },
+    "phase": "FAULT",
+    "terminal": "FAULT",
+    "terminal_time_us": 1500000,
+    "mean_speed": null,
+    "speed_ripple": null,
+    "position_error": -1043.48333333,
+    "max_motor_duty": 0.14422667,
+    "saturated_cycles": 0,
+    "coast_deg": 57.68441647,
+    "faults": [
+      "OVERSPEED"
+    ],
+    "checkpoints": [
+      {
+        "time": 100000,
+        "angle": 0.0,
+        "velocity": 0.0,
+        "duty": -0.02412,
+        "truth": 0.0,
+        "integral": 0.00252
+      },
+      {
+        "time": 500000,
+        "angle": 4.63333333,
+        "velocity": 23.33333333,
+        "duty": -0.12185333,
+        "truth": 4.62551082,
+        "integral": 0.09225333
+      },
+      {
+        "time": 1000000,
+        "angle": 19.2,
+        "velocity": 29.16666667,
+        "duty": -0.13,
+        "truth": 19.20621307,
+        "integral": 0.12
+      },
+      {
+        "time": 1500000,
+        "angle": 36.51666667,
+        "velocity": 145.83333333,
+        "duty": 0.0,
+        "truth": 36.50942455,
+        "integral": 0.0
+      },
+      {
+        "time": 2000000,
+        "angle": 93.31666667,
+        "velocity": 8.33333333,
+        "duty": 0.0,
+        "truth": 93.31316416,
+        "integral": 0.0
+      }
+    ]
+  }
+]

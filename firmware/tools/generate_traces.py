@@ -19,7 +19,7 @@ NAMES=('retry-stop','stop-arm','arm-stop','multi-change','heartbeat-scope','prot
  'stop-same-id','same-id-stop','duplicate-disarm','multiple-hello','identity-exhaustion',
  'feedback-recovery','stale-reference','continuity-reset','count-rate','signed-delta-overflow',
  'negative-direction','velocity-window','duplicate-sample','calibration-change','external-release',
- 'travel-recovery','overflow-recovery','fault-terminal-precedence','request-exhaustion','cache-scope','sample-gap')
+ 'travel-recovery','overflow-recovery','fault-terminal-precedence','request-exhaustion','cache-scope','sample-gap','batch-snapshot-a','batch-snapshot-b','reference-sign-small','changed-scale-window','combined-travel-feedback','combined-predicted-feedback','combined-feedback-predicted')
 
 
 def traces():
@@ -28,12 +28,13 @@ def traces():
         policy=dict(lease=200000,request=200000,feedback=50000,cycle=20000,motion=20000000)
         readiness=dict(stationary_band=.1,stationary_dwell=10000,max_count_rate=5e6,velocity_window=20000)
         seed=2**64-1 if name=='identity-exhaustion' else 100
+        if name=='reference-sign-small':readiness['velocity_window']=100000
         ids=itertools.count(seed)
         def identity_factory():
             n=next(ids)
             if n>=2**64-1:raise ValueError('Explicit mock identity source exhausted')
             return f'{n:032x}'
-        c=OfflineController(timing=Timing(*policy.values()),readiness=Readiness(.1,10000,5e6,20000),boot_id='1'*32,id_factory=identity_factory)
+        c=OfflineController(timing=Timing(*policy.values()),readiness=Readiness(readiness['stationary_band'],readiness['stationary_dwell'],readiness['max_count_rate'],readiness['velocity_window']),boot_id='1'*32,id_factory=identity_factory)
         config=dict(config_id='2'*32,calibration_id='3'*32,counts_per_qwp_rev=54000,max_speed_deg_s=60,
                     max_acceleration_deg_s2=100,min_angle_deg=-360,max_angle_deg=720)
         base_count=-(2**63) if name=='signed-delta-overflow' else 0
@@ -80,12 +81,15 @@ def traces():
             if retained and retained['session']!=c.session_id:retained=None
             expected=snapshot();expected['outcomes']=[r['outcome'] for r in replies]
             steps.append(dict(now=now,frames=frames,sample=raw,external=external,complete_fixture=complete,capacity=capacity,expected=expected))
-        def reference(epoch='6'*32,calibration='3'*32,count_zero=None,angle_zero=0):
+        def reference(epoch='6'*32,calibration='3'*32,count_zero=None,angle_zero=0,new_direction=None):
             nonlocal raw_count
-            args=dict(epoch=epoch,calibration=calibration,count_zero=base_count if count_zero is None else count_zero,angle_zero=angle_zero,direction=direction)
-            try:c.establish_reference(SimulatedReference(epoch,calibration,args['count_zero'],angle_zero,direction));accepted=True
+            args=dict(epoch=epoch,calibration=calibration,count_zero=base_count if count_zero is None else count_zero,angle_zero=angle_zero,direction=direction if new_direction is None else new_direction)
+            try:c.establish_reference(SimulatedReference(epoch,calibration,args['count_zero'],angle_zero,args['direction']));accepted=True
             except ValueError:accepted=False
             steps.append(dict(reference=args,accepted=accepted,expected=snapshot()))
+        def inject_fault(cause):
+            c.simulated_fault(cause)
+            steps.append(dict(fault=cause,expected=snapshot()))
         def arm():tick([message('ARM',config_id=c.config['config_id'],challenge=c.challenge[0])])
         def move(target=10,duration='1000000'):
             e=message('MOVE_TO',arm_generation=str(c.arm_generation),target_deg=target,speed_deg_s=30,acceleration_deg_s2=60,duration_us=duration);tick([e]);return e
@@ -96,7 +100,7 @@ def traces():
             result.append(dict(name=name,initial=initial,steps=steps));continue
         rest(4)
         tick([message('CONFIGURE',config_generation='0',config=config)])
-        reference();tick([message('GET_STATUS')])
+        rest(4);reference();rest(4);tick([message('GET_STATUS')])
         if name=='retry-stop':
             arm();e=move();tick([e]);tick([message('GET_STATUS')]);tick([message('STOP')]);tick([message('GET_STATUS')])
         elif name in ('stop-arm','arm-stop','stop-same-id','same-id-stop'):
@@ -158,6 +162,24 @@ def traces():
         elif name=='fault-terminal-precedence':arm();move(target=0);tick(external=True,complete=True)
         elif name=='request-exhaustion':
             tick([message('GET_STATUS',request_id=str(2**64-1))]);tick([message('HELLO')]);rest();reference('7'*32);tick([message('GET_STATUS')]);tick([message('CLEAR_FAULT')])
+        elif name in ('batch-snapshot-a','batch-snapshot-b'):
+            arm();e=move();m=e.message;m['target_deg']=11;conflict=FrameMessage(encode_frame(m))
+            maximum=message('GET_STATUS',request_id=str(2**64-1))
+            current=message('HEARTBEAT',request_id='1',heartbeat_seq='1',arm_generation=str(c.arm_generation))
+            stale=message('HEARTBEAT',request_id='1',heartbeat_seq='1',arm_generation='0')
+            tick([conflict,maximum,current,stale] if name.endswith('a') else [stale,current,maximum,conflict])
+        elif name=='reference-sign-small':
+            rest(12);tick(count=1);reference('7'*32,new_direction=-1);tick([message('GET_STATUS')]);rest(4);tick([message('GET_STATUS')]);arm()
+        elif name=='changed-scale-window':
+            tick([message('CONFIGURE',config_generation='1',config=dict(config,counts_per_qwp_rev=108000,calibration_id='9'*32))])
+            reference('7'*32,calibration='9'*32);rest(4);reference('7'*32,calibration='9'*32);rest(4);tick(count=1)
+        elif name=='combined-travel-feedback':
+            for n in range(1,9):tick(count=14000*n)
+            tick(valid=False,has_count=False);rest();reference('7'*32,count_zero=raw_count);tick([message('CLEAR_FAULT')])
+        elif name=='combined-predicted-feedback':
+            inject_fault('TRAVEL_PREDICTED');tick(valid=False,has_count=False);rest();reference('7'*32);tick([message('CLEAR_FAULT')])
+        elif name=='combined-feedback-predicted':
+            tick(valid=False,has_count=False);inject_fault('TRAVEL_PREDICTED');rest();reference('7'*32);tick([message('CLEAR_FAULT')])
         elif name=='cache-scope':
             old=message('GET_STATUS');tick([old])
             for _ in range(10):tick([message('GET_STATUS')])
@@ -191,7 +213,9 @@ def cpp(data):
         for index,step in enumerate(trace['steps']):
             lines+=['{']
             reference_accepted=''
-            if 'reference' in step:
+            if 'fault' in step:
+                lines+=['c.fault('+q(step['fault'])+');']
+            elif 'reference' in step:
                 r=step['reference']
                 lines+=['const bool accepted=c.establish_reference(Reference{'+','.join([q(r['epoch']),q(r['calibration']),i64(r['count_zero']),str(r['angle_zero']),str(r['direction'])])+'});']
                 reference_accepted='accepted=='+str(step['accepted']).lower()+' && '
@@ -211,7 +235,7 @@ def cpp(data):
                 '{'+','.join(q(x) for x in e['faults'])+'}',
                 '{'+','.join(q(x) for x in e.get('outcomes',[]))+'}',q(e['reference']),str(e['fresh']).lower(),str(e['inside']).lower(),str(e['stationary']).lower(),number(e['angle']),number(e['velocity']),terminal(e['terminal'])]
             # Reference fixture actions do not consume/reset the previous ACKs.
-            if 'reference' in step:values[9]='c.outcomes'
+            if 'reference' in step or 'fault' in step:values[9]='c.outcomes'
             lines+=['const Expected expected{'+','.join(values)+'};',
                 'if('+reference_accepted+'matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure='+q(trace['name']+':'+str(index))+';}','}']
         lines+=['}']

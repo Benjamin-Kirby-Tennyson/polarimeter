@@ -16,7 +16,7 @@ class RotationPanel:
         self.last_snapshot = None
         self.experiment_id = None
         app.label("SIMULATED ROTATION LAB", 8, 6, 624, 30, size=22, parent=parent)
-        app.label("3 turns • 30°/s fixture • physical control locked", 8, 40, 624, 26, size=16, parent=parent)
+        app.label("3 turns • 30°/s • V3.3 assumed installed • locked", 8, 40, 624, 26, size=16, parent=parent)
         app.label("Requested end: 1080° • Stokes reconstruction pending", 8, 70, 624, 24, size=16, parent=parent)
         self.estimate = app.label("Encoder estimate: UNKNOWN", 8, 100, 310, 24, size=17, parent=parent)
         self.truth = app.label("Optical truth: UNKNOWN", 322, 100, 310, 24, size=17, parent=parent)

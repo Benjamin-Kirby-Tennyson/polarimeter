@@ -104,7 +104,10 @@ stationary_since.reset();
 cause="FEEDBACK_INTEGRITY";
             }
             else if(sample.time-encoder->time>=maximum_gap){
-                window.clear();invalidate();stationary_since.reset();cause="FEEDBACK";
+                window.clear();
+invalidate();
+stationary_since.reset();
+cause="FEEDBACK";
             }
             else{
                 std::int64_t delta=0;
@@ -149,6 +152,9 @@ return "FEEDBACK_INTEGRITY";
     }
     void configure(double count_scale,const std::string& identity){
         if(!configured||identity!=calibration)invalidate();
+        window.clear();
+stationary_since.reset();
+velocity.reset();
         configured=true;
 counts=count_scale;
 calibration=identity;
@@ -165,7 +171,9 @@ calibration=identity;
         epochs.push_back(candidate.epoch);
 if(epochs.size()>32)epochs.pop_front();
         reference=candidate;
-        return derive(*encoder,velocity);
+        window.clear();
+stationary_since.reset();
+        return derive(*encoder,std::nullopt);
     }
 };
 } // namespace qwp

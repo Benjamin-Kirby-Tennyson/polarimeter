@@ -9,28 +9,34 @@ from uuid import uuid4
 
 from polarimeter_controller import (OfflineController, Readiness, SimulatedReference,
                                    Timing, decimal, identity, number, uint)
+from polarimeter_design import V33Design
 from polarimeter_protocol import FrameDecoder, FrameError, FrameMessage, encode_frame
 from polarimeter_simulation import (LoopParameters, MotorPlant, PIParameters,
-                                    PlantParameters, SimulationHarness, SpeedPI)
+                                    PlantParameters, SimulationHarness, SpeedPI, FixtureNoise)
 
 
-def simulated_demo(*, id_factory=None):
+def simulated_demo(*, id_factory=None, direction=1):
     """Explicit demo profile only; zero physical configuration is supplied."""
+    if type(direction) is not int or direction not in (-1,1):raise ValueError("Explicit scan direction required")
+    design=V33Design()
     new_id = id_factory or (lambda: uuid4().hex)
     controller = OfflineController(
         timing=Timing(200000, 200000, 50000, 20000, 60000000),
         readiness=Readiness(.1, 10000, 5e6, 20000), boot_id=new_id(),
         id_factory=new_id)
-    plant = MotorPlant(PlantParameters(180, .12, 36000, 1.5, 1, .02, 0, 5, 0, .02),
+    plant = MotorPlant(PlantParameters(180, .12, 36000, design.external_ratio, 1, .02, 0, 5, 0, .02, design.external_mesh_sign),
                        continuity_id=new_id(), seed=12)
+    plant.rng=FixtureNoise(12)
     pi = SpeedPI(PIParameters(.012, .08, .7, .8))
     loop = LoopParameters(2, .08, .2, 200000, 50000, 200, 1, .7, .1, 500000, 500000)
-    config = dict(config_id="2" * 32, calibration_id="3" * 32, counts_per_qwp_rev=54000,
+    config = dict(config_id="8" * 32, calibration_id="9" * 32, counts_per_qwp_rev=design.qwp_counts(36000),
                   max_speed_deg_s=60, max_acceleration_deg_s2=100,
-                  min_angle_deg=-360, max_angle_deg=1800)
-    plan = dict(end_deg=1080, speed_deg_s=30, acceleration_deg_s2=60, duration_us="45000000",
-                plateau_start_deg=180, plateau_end_deg=900, plateau_speed_band_deg_s=1)
-    return SimulationHarness(controller, plant, pi, loop), config, plan
+                  min_angle_deg=-1800, max_angle_deg=1800)
+    plan = dict(end_deg=direction*1080, speed_deg_s=30, acceleration_deg_s2=60, duration_us="45000000",
+                plateau_start_deg=direction*180, plateau_end_deg=direction*900, plateau_speed_band_deg_s=1)
+    harness=SimulationHarness(controller, plant, pi, loop)
+    harness.design=design
+    return harness, config, plan
 
 
 class MemoryRotationLink:
@@ -97,7 +103,7 @@ class MemoryRotationLink:
         if (self.permit_reference and c.state == "CONFIGURED" and c._reference is None
                 and c._stationary()):
             # Explicit simulated commissioning of the known invented zero plant.
-            c.establish_reference(SimulatedReference("6" * 32, c.config["calibration_id"], 0, 0, 1))
+            c.establish_reference(SimulatedReference("6" * 32, c.config["calibration_id"], 0, 0, self.harness.plant.parameters.encoder_direction*self.harness.plant.parameters.external_mesh_sign))
         self.latest = result
         self.sequence += 1
         # One bounded record is retained for session-safe GET_STATUS recovery.
@@ -443,7 +449,7 @@ class RotationHost:
             if self.phase == "WAIT_READY" and p["ready"]:
                 self._send("CONFIGURE", now, config_generation="0", config=self.config)
                 self.phase = "CONFIGURING"
-            elif self.phase == "WAIT_REFERENCE" and p["ref"] is not None:
+            elif self.phase == "WAIT_REFERENCE" and p["ref"] is not None and p["ready"]:
                 self._send("GET_STATUS", now)
                 self.phase = "ASK_CHALLENGE"
             elif self.phase == "WAIT_CHALLENGE" and p["challenge"] is not None:

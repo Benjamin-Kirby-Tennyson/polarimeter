@@ -1,0 +1,5 @@
+menu "QWP compile-only mock"
+config QWP_MOCK_SELFTEST
+    bool "Compile inhibited mock self-tests (no operational firmware exists)"
+    default y
+endmenu

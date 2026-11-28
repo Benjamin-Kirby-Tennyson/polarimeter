@@ -1,5 +1,10 @@
 // Compile-only mock image. No UART/GPIO/PWM/PCNT initialization or output.
+#include "sdkconfig.h"
 #include "selftest.hpp"
+#include "motion.hpp"
+#ifndef CONFIG_QWP_MOCK_SELFTEST
+#error "Only a mock self-test build is supported"
+#endif
 #include "esp_timer.h"
 namespace {
 struct EspClock final:qwp::Clock {
@@ -21,9 +26,12 @@ extern "C" void app_main(){
     EspClock clock;
 qwp::UnconfiguredPcnt pcnt;
 std::uint64_t now=0;
+    try{
     const auto summary=qwp::selftest();
     qwp_selftest_passed=summary.passed;
     qwp_selftest_failed=summary.failed+(!clock.read(now)||pcnt.sample().valid?1u:0u);
+    }catch(...){qwp_selftest_failed=1;
+    }
     qwp::MockOutputs output;
 output.inhibit();
 }

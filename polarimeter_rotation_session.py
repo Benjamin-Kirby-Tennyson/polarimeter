@@ -11,22 +11,24 @@ from polarimeter_rotation import MemoryRotationLink, RotationHost, simulated_dem
 
 
 class RotationSession:
-    def __init__(self, *, simulate, directory=None, experiment_id=None):
+    def __init__(self, *, simulate, directory=None, experiment_id=None, direction=1, detector_period_us=20000):
         if simulate is not True:
             raise ValueError("Rotation sessions require explicit SIMULATED mode")
         self.experiment_id = experiment_id or uuid4().hex
-        harness, config, plan = simulated_demo()
+        if detector_period_us not in (20000,100000):raise ValueError("Choose explicit 50Hz or historical 10Hz cadence fixture")
+        harness, config, plan = simulated_demo(direction=direction)
         self.link = MemoryRotationLink(harness, permit_simulated_reference=True)
         self.host = RotationHost(self.link, config, plan)
         clock = OpticalClock(10000, 50, 100)
-        self.acquisition = OpticalAcquisition(plan={**plan, "max_speed_deg_s": config["max_speed_deg_s"]}, exposure_us=10000, period_us=20000,
+        self.acquisition = OpticalAcquisition(plan={**plan, "max_speed_deg_s": config["max_speed_deg_s"]}, exposure_us=10000, period_us=detector_period_us,
                                              detector_clock=clock, clock_mapping=clock, experiment_id=self.experiment_id,
                                              config_id=config["config_id"], calibration_id=config["calibration_id"])
         self.logger = None if directory is None else RotationLog(directory, metadata=dict(
-            mode="SIMULATED", experiment_id=self.experiment_id, plant=asdict(harness.plant.parameters), pi=asdict(harness.pi.parameters),
+            mode="SIMULATED", design=asdict(harness.design), experiment_id=self.experiment_id, plant=asdict(harness.plant.parameters), pi=asdict(harness.pi.parameters),
             loop=asdict(harness.loop), timing=asdict(harness.controller.timing),
             readiness=asdict(harness.controller.readiness), config=config, plan=plan,
-            detector_clock=asdict(clock), exposure_us=10000, period_us=20000,
+            detector_clock=asdict(clock), exposure_us=10000, period_us=detector_period_us,
+            cadence_provenance="historical sample interval; exposure duration assumed" if detector_period_us==100000 else "invented 50Hz fixture",
             collection_gate="endpoint mechanical truth inside plateau at exposure end while SCAN/RUNNING",
             cadence="independent fixed-period simulated detector",
             integration="trapezoidal interpolation of simulated optical truth"))
@@ -232,10 +234,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--simulate", action="store_true")
     parser.add_argument("--data-dir", default="data")
+    parser.add_argument("--detector-hz", type=int, choices=(10,50), default=50)
+    parser.add_argument("--direction", type=int, choices=(-1,1), default=1)
     args = parser.parse_args()
     if not args.simulate:
         parser.error("Explicit --simulate is required; no hardware backend is available")
-    session = RotationSession(simulate=True, directory=args.data_dir)
+    session = RotationSession(simulate=True, directory=args.data_dir,direction=args.direction,detector_period_us=1000000//args.detector_hz)
     try:
         for _ in range(10000):
             value = session.step()
