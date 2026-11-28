@@ -1,8 +1,9 @@
 # ESP32 target plan: initial proposed baseline
 
-Historical plan at `058225c`. [Stage 5](offline-stage5.md) records the subsequent
-strict admission/state projection, **352 passing native checks and successful
-hosted ESP32 compile**. The NOT COMPILED status and envelope-only limitations
+Historical plan at `058225c`. See [Stage 7](offline-stage7.md) for the current
+portable trajectory/PI, raw estimator, strict endpoint and compile/conformance
+evidence. The subsequent [Stage 5](offline-stage5.md) recorded 352 native checks
+and a hosted ESP32 compile. The NOT COMPILED status and envelope-only limitations
 below describe the initial skeleton. No target execution or physical validation
 has occurred.
 

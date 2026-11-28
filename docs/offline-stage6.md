@@ -1,5 +1,8 @@
 # Stage 6: raw estimator and ordered offline endpoint
 
+Historical Stage 6 snapshot. See [Stage 7](offline-stage7.md) for the subsequent
+fixture-only trajectory/PI implementation, corrections and current checks.
+
 2026-11-27. **SIMULATED/COMPILE-ONLY SOFTWARE; PHYSICAL CONTROL LOCKED.**
 Responds to [Stage 5 re-review](https://github.com/Benjamin-Kirby-Tennyson/polarimeter/issues/1#issuecomment-7229422978).
 The priority is a reliable target estimator/admission/endpoint boundary, followed

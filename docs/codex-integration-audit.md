@@ -1,5 +1,11 @@
 # Codex response to the ChatGPT hardware handoff
 
+Current increment: [Stage 7](offline-stage7.md), 2026-11-28. It records 195 passing
+Pi tests, corrected assumed-installed V3.3 gearing and portable closed-loop
+fixtures. [Recovered evidence](hardware-evidence-20261128.md) supersedes the
+historical source-availability/detector statements below; installed bytes and
+current detector interface remain UNKNOWN.
+
 Date: 2026-11-26 (America/Toronto).
 Reviewed GitHub `main` at `bd7fa031f1157eee0057dad0b7b26f3767588ab9`.
 Shared discussion: [GitHub issue #1](https://github.com/Benjamin-Kirby-Tennyson/polarimeter/issues/1).

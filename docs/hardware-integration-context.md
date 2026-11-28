@@ -93,3 +93,24 @@ Optical detector interface and encoder supply/pins require verification.
 ## Immediate open items
 
 Encoder A/B pins and supply; exact counts/rev and wire identification; passive components and breadboard rail/contact layout; motor current vs driver ratings; optical instrument and wiring; current firmware/protocol; latest gear tooth count; local-to-remote repository synchronization.
+
+
+## Dated correction / simulation assumption — 2026-11-28
+
+The earlier inventory/mechanical/optical notes above are preserved as historical
+reports. The [new archive-inspection handoff](hardware-evidence-20261128.md)
+reports V3.3 **driver 60 / driven 36**, reversing the earlier recommended gear
+assignment: magnitude driven/driver=0.6, external mesh sign -1 in the documented
+simulation convention. Actual installation is incomplete; the owner requests
+ASSUMED_INSTALLED_SIMULATION, not physical certification. Historical optical
+header evidence reports PM103A + S122C at 795 nm, 0.1 s sample interval, correcting
+the earlier PA100USB reference for that historical experiment. Current optics
+and encoder electrical/count calibration remain unknown.
+
+Recovered Test1.ino reportedly auto-starts full HIGH motor bursts after a reset
+wait; installed binary identity is unverified. Do not connect/reset/open the board
+without independently verified motor energy isolation and separate physical
+approval. Full provenance/hashes, remaining unknowns and distinctions between
+ChatGPT source inspection, CAD design, simulation assumptions and physical
+verification are in the dated evidence note. No earlier suggestion is silently
+promoted to verified wiring or physical operating defaults.

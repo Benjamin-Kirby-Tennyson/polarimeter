@@ -1,0 +1,731 @@
+{
+  "mode": "SIMULATED",
+  "measured_hardware": false,
+  "geometry_ratio": 0.6,
+  "mesh_sign": -1,
+  "exposure_us": 10000,
+  "exposure_provenance": "assumed fixture, not historical header",
+  "cases": [
+    {
+      "direction": 1,
+      "detector_hz": 50,
+      "assumption": "ASSUMED_INSTALLED_SIMULATION",
+      "metrics": {
+        "mode": "SIMULATED",
+        "reconstruction": "PENDING",
+        "virtual_duration_s": 38.535,
+        "valid_samples": 1199,
+        "rejected_samples": 1,
+        "expected_exposures": 1200,
+        "cadence_source": "INDEPENDENT_SIMULATED_DETECTOR",
+        "collection_gate": "SIMULATED endpoint mechanical truth in plateau at exposure end while SCAN/RUNNING",
+        "pending_exposures": 0,
+        "detector_capture_complete": true,
+        "association_complete": false,
+        "received_exposures": 1200,
+        "missing_exposures": 0,
+        "valid_segment_gaps": 0,
+        "valid_midpoint_span_deg": 718.8,
+        "contiguous_midpoint_coverage_deg": 718.8,
+        "estimated_plateau_coverage_deg": 718.8,
+        "mean_estimated_speed_deg_s": 30.0,
+        "mean_true_optical_speed_deg_s": 29.99999999999662,
+        "estimated_speed_ripple_deg_s": 0.0,
+        "true_speed_ripple_deg_s": 3.410249860280601e-11,
+        "mean_estimated_minus_optical_angle_deg": -5.0066929256784665,
+        "intensity_rms_vs_inferred_angle_model": 0.06149848373030694
+      },
+      "analysis": {
+        "mode": "SIMULATED",
+        "measured_hardware": false,
+        "created_utc": "2026-11-28T20:24:51.240432+00:00",
+        "input_sha256": "55b873ade217e136ad9b069596d936f54e36f110299d14170606ddfe38feddba",
+        "input_bytes": 824468,
+        "manifest_sha256": "08af8f410a9a7fee3cda0fb7bd43435c0134d3956f4b20ad4f9c85496275ff3b",
+        "motion_phase": "COMPLETED",
+        "acquisition_metrics": {
+          "mode": "SIMULATED",
+          "reconstruction": "PENDING",
+          "virtual_duration_s": 38.535,
+          "valid_samples": 1199,
+          "rejected_samples": 1,
+          "expected_exposures": 1200,
+          "cadence_source": "INDEPENDENT_SIMULATED_DETECTOR",
+          "collection_gate": "SIMULATED endpoint mechanical truth in plateau at exposure end while SCAN/RUNNING",
+          "pending_exposures": 0,
+          "detector_capture_complete": true,
+          "association_complete": false,
+          "received_exposures": 1200,
+          "missing_exposures": 0,
+          "valid_segment_gaps": 0,
+          "valid_midpoint_span_deg": 718.8,
+          "contiguous_midpoint_coverage_deg": 718.8,
+          "estimated_plateau_coverage_deg": 718.8,
+          "mean_estimated_speed_deg_s": 30.0,
+          "mean_true_optical_speed_deg_s": 29.99999999999662,
+          "estimated_speed_ripple_deg_s": 0.0,
+          "true_speed_ripple_deg_s": 3.410249860280601e-11,
+          "mean_estimated_minus_optical_angle_deg": -5.0066929256784665,
+          "intensity_rms_vs_inferred_angle_model": 0.06149848373030694
+        },
+        "input_integrity": "FINALIZED_HASH_MATCH",
+        "observed_acquisition_identities": [
+          {
+            "experiment_id": "f5ec6c1c620f4216b0ebc2619d6898f1",
+            "boot_id": "ec4b443632fa4c6dacdeeaa686cb876b",
+            "session_id": "9b1f250c5835466da954c0f48e3eb402",
+            "arm_generation": "3",
+            "motion_id": "5",
+            "reference_epoch": "66666666666666666666666666666666",
+            "config_id": "88888888888888888888888888888888",
+            "calibration_id": "99999999999999999999999999999999"
+          }
+        ],
+        "analysis": {
+          "mode": "SIMULATED",
+          "analysis": "ideal-qwp-exposure-averaged-stokes-v1",
+          "angle_source": "ENCODER_INFERRED_WITH_EXPLICIT_ZERO",
+          "calibration_id": "ASSUMED_V33_FIXTURE_ZERO_PLUS_5",
+          "zero_offset_deg": 5,
+          "analyzer_deg": 0,
+          "convention": "S3=2 Im(Ex conj(Ey)); Jones slow-axis phase +pi/2",
+          "acquisition_identity": [
+            "f5ec6c1c620f4216b0ebc2619d6898f1",
+            "ec4b443632fa4c6dacdeeaa686cb876b",
+            "9b1f250c5835466da954c0f48e3eb402",
+            "3",
+            "5",
+            "66666666666666666666666666666666",
+            "88888888888888888888888888888888",
+            "99999999999999999999999999999999"
+          ],
+          "valid_samples": 1199,
+          "flagged_samples": 1,
+          "rank": 4,
+          "condition": 3.612219955780013,
+          "valid_midpoint_span_deg": 718.8,
+          "contiguous_midpoint_coverage_deg": 718.8,
+          "valid_segment_gaps": 0,
+          "temporal_gap_count": 0,
+          "declared_period_us": 20000,
+          "stokes": [
+            1.0000046378110117,
+            0.9999907482802018,
+            -0.0004672619705124961,
+            6.9615676891956415e-09
+          ],
+          "stokes_units": "uncalibrated incident-intensity-equivalent a.u. in ideal gain model",
+          "stokes_covariance": [
+            [
+              1.2705100232074579e-17,
+              -1.694838557634435e-17,
+              -4.255622498898866e-21,
+              1.0802194976621756e-21
+            ],
+            [
+              -1.694838557634435e-17,
+              3.392336476778348e-17,
+              1.819009908483631e-20,
+              -4.617504144729426e-21
+            ],
+            [
+              -4.255622498898873e-21,
+              1.8190099084836315e-20,
+              3.388000701082595e-17,
+              -1.6810360358056985e-21
+            ],
+            [
+              1.0802194976621758e-21,
+              -4.617504144729426e-21,
+              -1.681036035805699e-21,
+              8.468540795052531e-18
+            ]
+          ],
+          "normalized_covariance": [
+            [
+              8.052366550399149e-17,
+              8.589783305162283e-21,
+              -5.697449358647103e-21
+            ],
+            [
+              8.589783305162297e-21,
+              3.3879691551847896e-17,
+              -1.6805157164928647e-21
+            ],
+            [
+              -5.697449358647103e-21,
+              -1.6805157164928651e-21,
+              8.468462244600441e-18
+            ]
+          ],
+          "direction": 1,
+          "normalized_stokes": [
+            0.9999861105336069,
+            -0.00046725980344983437,
+            6.961535402910091e-09
+          ],
+          "dop": 0.9999862197009791,
+          "residual_rms": 3.558044397509449e-08,
+          "stokes_standard_error": [
+            3.5644214442283026e-09,
+            5.8243767707612704e-09,
+            5.820653486579144e-09,
+            2.9100757369959517e-09
+          ],
+          "normalized_standard_error": [
+            8.973497952526178e-09,
+            5.820626388271961e-09,
+            2.9100622406746632e-09
+          ],
+          "dop_standard_error": 8.973496937779696e-09,
+          "flags": [
+            "FLAGGED_EXPOSURES_EXCLUDED"
+          ],
+          "uncertainty_model": "IID intensity noise only; excludes angle/clock/calibration/model systematics",
+          "measured_hardware": false
+        }
+      }
+    },
+    {
+      "direction": 1,
+      "detector_hz": 10,
+      "assumption": "ASSUMED_INSTALLED_SIMULATION",
+      "metrics": {
+        "mode": "SIMULATED",
+        "reconstruction": "PENDING",
+        "virtual_duration_s": 38.535,
+        "valid_samples": 239,
+        "rejected_samples": 1,
+        "expected_exposures": 240,
+        "cadence_source": "INDEPENDENT_SIMULATED_DETECTOR",
+        "collection_gate": "SIMULATED endpoint mechanical truth in plateau at exposure end while SCAN/RUNNING",
+        "pending_exposures": 0,
+        "detector_capture_complete": true,
+        "association_complete": false,
+        "received_exposures": 240,
+        "missing_exposures": 0,
+        "valid_segment_gaps": 0,
+        "valid_midpoint_span_deg": 714.0,
+        "contiguous_midpoint_coverage_deg": 714.0,
+        "estimated_plateau_coverage_deg": 714.0,
+        "mean_estimated_speed_deg_s": 30.0,
+        "mean_true_optical_speed_deg_s": 29.999999999996195,
+        "estimated_speed_ripple_deg_s": 0.0,
+        "true_speed_ripple_deg_s": 3.410249860280601e-11,
+        "mean_estimated_minus_optical_angle_deg": -5.006692876895351,
+        "intensity_rms_vs_inferred_angle_model": 0.06158608598197004
+      },
+      "analysis": {
+        "mode": "SIMULATED",
+        "measured_hardware": false,
+        "created_utc": "2026-11-28T20:25:00.815329+00:00",
+        "input_sha256": "09f850e0a2578d48bc046031891998a6dddc7e4ec947a286c9bbb3f2c993dc9b",
+        "input_bytes": 164959,
+        "manifest_sha256": "fd9533b9d8a951e75acedf73da8087b947b5b0dec84798d98a4e320d01b27b15",
+        "motion_phase": "COMPLETED",
+        "acquisition_metrics": {
+          "mode": "SIMULATED",
+          "reconstruction": "PENDING",
+          "virtual_duration_s": 38.535,
+          "valid_samples": 239,
+          "rejected_samples": 1,
+          "expected_exposures": 240,
+          "cadence_source": "INDEPENDENT_SIMULATED_DETECTOR",
+          "collection_gate": "SIMULATED endpoint mechanical truth in plateau at exposure end while SCAN/RUNNING",
+          "pending_exposures": 0,
+          "detector_capture_complete": true,
+          "association_complete": false,
+          "received_exposures": 240,
+          "missing_exposures": 0,
+          "valid_segment_gaps": 0,
+          "valid_midpoint_span_deg": 714.0,
+          "contiguous_midpoint_coverage_deg": 714.0,
+          "estimated_plateau_coverage_deg": 714.0,
+          "mean_estimated_speed_deg_s": 30.0,
+          "mean_true_optical_speed_deg_s": 29.999999999996195,
+          "estimated_speed_ripple_deg_s": 0.0,
+          "true_speed_ripple_deg_s": 3.410249860280601e-11,
+          "mean_estimated_minus_optical_angle_deg": -5.006692876895351,
+          "intensity_rms_vs_inferred_angle_model": 0.06158608598197004
+        },
+        "input_integrity": "FINALIZED_HASH_MATCH",
+        "observed_acquisition_identities": [
+          {
+            "experiment_id": "1ad93037876d4c11b93b4f30c918569c",
+            "boot_id": "7be9d9d3b780437abaf365caa1cd4918",
+            "session_id": "719b621a6f274f2db5cafea1e1bda66a",
+            "arm_generation": "3",
+            "motion_id": "5",
+            "reference_epoch": "66666666666666666666666666666666",
+            "config_id": "88888888888888888888888888888888",
+            "calibration_id": "99999999999999999999999999999999"
+          }
+        ],
+        "analysis": {
+          "mode": "SIMULATED",
+          "analysis": "ideal-qwp-exposure-averaged-stokes-v1",
+          "angle_source": "ENCODER_INFERRED_WITH_EXPLICIT_ZERO",
+          "calibration_id": "ASSUMED_V33_FIXTURE_ZERO_PLUS_5",
+          "zero_offset_deg": 5,
+          "analyzer_deg": 0,
+          "convention": "S3=2 Im(Ex conj(Ey)); Jones slow-axis phase +pi/2",
+          "acquisition_identity": [
+            "1ad93037876d4c11b93b4f30c918569c",
+            "7be9d9d3b780437abaf365caa1cd4918",
+            "719b621a6f274f2db5cafea1e1bda66a",
+            "3",
+            "5",
+            "66666666666666666666666666666666",
+            "88888888888888888888888888888888",
+            "99999999999999999999999999999999"
+          ],
+          "valid_samples": 239,
+          "flagged_samples": 1,
+          "rank": 4,
+          "condition": 3.611305890096805,
+          "valid_midpoint_span_deg": 713.9999999999999,
+          "contiguous_midpoint_coverage_deg": 714.0,
+          "valid_segment_gaps": 0,
+          "temporal_gap_count": 0,
+          "declared_period_us": 100000,
+          "stokes": [
+            1.0000046376877738,
+            0.9999907462993519,
+            -0.00046725845162795966,
+            6.255167759524794e-09
+          ],
+          "stokes_units": "uncalibrated incident-intensity-equivalent a.u. in ideal gain model",
+          "stokes_covariance": [
+            [
+              5.955993332013426e-17,
+              -7.958790252878706e-17,
+              -1.1456515041334534e-19,
+              2.9324650425701346e-20
+            ],
+            [
+              -7.958790252878706e-17,
+              1.5978382313378848e-16,
+              5.100720951687118e-19,
+              -1.3056159438009263e-19
+            ],
+            [
+              -1.1456515041334543e-19,
+              5.100720951687118e-19,
+              1.5891561043768217e-16,
+              -6.032993485137032e-20
+            ],
+            [
+              2.932465042570136e-20,
+              -1.3056159438009263e-19,
+              -6.032993485137032e-20,
+              3.9684334020254496e-17
+            ]
+          ],
+          "normalized_covariance": [
+            [
+              3.7851218477684295e-16,
+              5.59613149284042e-19,
+              -1.5988348408093152e-19
+            ],
+            [
+              5.596131492840421e-19,
+              1.5891404238789526e-16,
+              -6.031567272980887e-20
+            ],
+            [
+              -1.5988348408093155e-19,
+              -6.031567272980886e-20,
+              3.968396593534684e-17
+            ]
+          ],
+          "direction": 1,
+          "normalized_stokes": [
+            0.9999861086760017,
+            -0.00046725628463920114,
+            6.255138750144288e-09
+          ],
+          "dop": 0.9999862178417299,
+          "residual_rms": 3.4207289469305704e-08,
+          "stokes_standard_error": [
+            7.717508232592581e-09,
+            1.2640562611442121e-08,
+            1.2606173504980889e-08,
+            6.2995503030180255e-09
+          ],
+          "normalized_standard_error": [
+            1.9455389607428657e-08,
+            1.2606111311102059e-08,
+            6.299521087776978e-09
+          ],
+          "dop_standard_error": 1.9455374934869028e-08,
+          "flags": [
+            "FLAGGED_EXPOSURES_EXCLUDED"
+          ],
+          "uncertainty_model": "IID intensity noise only; excludes angle/clock/calibration/model systematics",
+          "measured_hardware": false
+        }
+      }
+    },
+    {
+      "direction": -1,
+      "detector_hz": 50,
+      "assumption": "ASSUMED_INSTALLED_SIMULATION",
+      "metrics": {
+        "mode": "SIMULATED",
+        "reconstruction": "PENDING",
+        "virtual_duration_s": 38.535,
+        "valid_samples": 1199,
+        "rejected_samples": 1,
+        "expected_exposures": 1200,
+        "cadence_source": "INDEPENDENT_SIMULATED_DETECTOR",
+        "collection_gate": "SIMULATED endpoint mechanical truth in plateau at exposure end while SCAN/RUNNING",
+        "pending_exposures": 0,
+        "detector_capture_complete": true,
+        "association_complete": false,
+        "received_exposures": 1200,
+        "missing_exposures": 0,
+        "valid_segment_gaps": 0,
+        "valid_midpoint_span_deg": 718.8,
+        "contiguous_midpoint_coverage_deg": 718.8,
+        "estimated_plateau_coverage_deg": -718.8,
+        "mean_estimated_speed_deg_s": -30.0,
+        "mean_true_optical_speed_deg_s": -29.999999999996536,
+        "estimated_speed_ripple_deg_s": 0.0,
+        "true_speed_ripple_deg_s": 3.410249860280601e-11,
+        "mean_estimated_minus_optical_angle_deg": -4.9933070743215335,
+        "intensity_rms_vs_inferred_angle_model": 0.06133573814120667
+      },
+      "analysis": {
+        "mode": "SIMULATED",
+        "measured_hardware": false,
+        "created_utc": "2026-11-28T20:25:11.943235+00:00",
+        "input_sha256": "df36a22b9fff679946755b3fedb78927aa306afbf0ca8e297d6a105fbaa72181",
+        "input_bytes": 831711,
+        "manifest_sha256": "c9265dca19f85e950ceff48992616522fe521055b2317e3ea48ac421dac765ab",
+        "motion_phase": "COMPLETED",
+        "acquisition_metrics": {
+          "mode": "SIMULATED",
+          "reconstruction": "PENDING",
+          "virtual_duration_s": 38.535,
+          "valid_samples": 1199,
+          "rejected_samples": 1,
+          "expected_exposures": 1200,
+          "cadence_source": "INDEPENDENT_SIMULATED_DETECTOR",
+          "collection_gate": "SIMULATED endpoint mechanical truth in plateau at exposure end while SCAN/RUNNING",
+          "pending_exposures": 0,
+          "detector_capture_complete": true,
+          "association_complete": false,
+          "received_exposures": 1200,
+          "missing_exposures": 0,
+          "valid_segment_gaps": 0,
+          "valid_midpoint_span_deg": 718.8,
+          "contiguous_midpoint_coverage_deg": 718.8,
+          "estimated_plateau_coverage_deg": -718.8,
+          "mean_estimated_speed_deg_s": -30.0,
+          "mean_true_optical_speed_deg_s": -29.999999999996536,
+          "estimated_speed_ripple_deg_s": 0.0,
+          "true_speed_ripple_deg_s": 3.410249860280601e-11,
+          "mean_estimated_minus_optical_angle_deg": -4.9933070743215335,
+          "intensity_rms_vs_inferred_angle_model": 0.06133573814120667
+        },
+        "input_integrity": "FINALIZED_HASH_MATCH",
+        "observed_acquisition_identities": [
+          {
+            "experiment_id": "90a0569cb3524f13a89a0a8521a99a3b",
+            "boot_id": "bccb79a8373b47909a37d095ce300583",
+            "session_id": "a73625617bbd496bacc377aee1be7491",
+            "arm_generation": "3",
+            "motion_id": "5",
+            "reference_epoch": "66666666666666666666666666666666",
+            "config_id": "88888888888888888888888888888888",
+            "calibration_id": "99999999999999999999999999999999"
+          }
+        ],
+        "analysis": {
+          "mode": "SIMULATED",
+          "analysis": "ideal-qwp-exposure-averaged-stokes-v1",
+          "angle_source": "ENCODER_INFERRED_WITH_EXPLICIT_ZERO",
+          "calibration_id": "ASSUMED_V33_FIXTURE_ZERO_PLUS_5",
+          "zero_offset_deg": 5,
+          "analyzer_deg": 0,
+          "convention": "S3=2 Im(Ex conj(Ey)); Jones slow-axis phase +pi/2",
+          "acquisition_identity": [
+            "90a0569cb3524f13a89a0a8521a99a3b",
+            "bccb79a8373b47909a37d095ce300583",
+            "a73625617bbd496bacc377aee1be7491",
+            "3",
+            "5",
+            "66666666666666666666666666666666",
+            "88888888888888888888888888888888",
+            "99999999999999999999999999999999"
+          ],
+          "valid_samples": 1199,
+          "flagged_samples": 1,
+          "rank": 4,
+          "condition": 3.612219936364063,
+          "valid_midpoint_span_deg": 718.8,
+          "contiguous_midpoint_coverage_deg": 718.8,
+          "valid_segment_gaps": 0,
+          "temporal_gap_count": 0,
+          "declared_period_us": 20000,
+          "stokes": [
+            1.000004638508182,
+            0.9999907384501439,
+            0.0004672498578653886,
+            1.1701701582448571e-09
+          ],
+          "stokes_units": "uncalibrated incident-intensity-equivalent a.u. in ideal gain model",
+          "stokes_covariance": [
+            [
+              9.204727054106092e-18,
+              -1.2278947745202473e-17,
+              -3.0831558372434776e-21,
+              7.827120012933427e-22
+            ],
+            [
+              -1.2278947745202473e-17,
+              2.4577162117088577e-17,
+              1.3179102179299063e-20,
+              -3.3455363064516606e-21
+            ],
+            [
+              -3.0831558372434772e-21,
+              1.3179102179299064e-20,
+              2.4545750738317706e-17,
+              -1.2180059950939286e-21
+            ],
+            [
+              7.827120012933429e-22,
+              -3.3455363064516606e-21,
+              -1.2180059950939284e-21,
+              6.135379170063806e-18
+            ]
+          ],
+          "normalized_covariance": [
+            [
+              5.83386462076645e-17,
+              2.630010882542468e-20,
+              -4.128173991537918e-21
+            ],
+            [
+              2.630010882542468e-20,
+              2.4545527919300042e-17,
+              -1.218360404052719e-21
+            ],
+            [
+              -4.128173991537918e-21,
+              -1.2183604040527186e-21,
+              6.135322252445034e-18
+            ]
+          ],
+          "direction": -1,
+          "normalized_stokes": [
+            0.9999861000064371,
+            0.000467247690533153,
+            1.1701647304261808e-09
+          ],
+          "dop": 0.9999862091681506,
+          "residual_rms": 3.0285013595170834e-08,
+          "stokes_standard_error": [
+            3.033929309345571e-09,
+            4.957535891659139e-09,
+            4.954366835259346e-09,
+            2.476969755581163e-09
+          ],
+          "normalized_standard_error": [
+            7.637973959608955e-09,
+            4.954344348074732e-09,
+            2.476958266189609e-09
+          ],
+          "dop_standard_error": 7.63797508554398e-09,
+          "flags": [
+            "FLAGGED_EXPOSURES_EXCLUDED"
+          ],
+          "uncertainty_model": "IID intensity noise only; excludes angle/clock/calibration/model systematics",
+          "measured_hardware": false
+        }
+      }
+    },
+    {
+      "direction": -1,
+      "detector_hz": 10,
+      "assumption": "ASSUMED_INSTALLED_SIMULATION",
+      "metrics": {
+        "mode": "SIMULATED",
+        "reconstruction": "PENDING",
+        "virtual_duration_s": 38.535,
+        "valid_samples": 239,
+        "rejected_samples": 1,
+        "expected_exposures": 240,
+        "cadence_source": "INDEPENDENT_SIMULATED_DETECTOR",
+        "collection_gate": "SIMULATED endpoint mechanical truth in plateau at exposure end while SCAN/RUNNING",
+        "pending_exposures": 0,
+        "detector_capture_complete": true,
+        "association_complete": false,
+        "received_exposures": 240,
+        "missing_exposures": 0,
+        "valid_segment_gaps": 0,
+        "valid_midpoint_span_deg": 714.0,
+        "contiguous_midpoint_coverage_deg": 714.0,
+        "estimated_plateau_coverage_deg": -714.0,
+        "mean_estimated_speed_deg_s": -30.0,
+        "mean_true_optical_speed_deg_s": -29.99999999999615,
+        "estimated_speed_ripple_deg_s": 0.0,
+        "true_speed_ripple_deg_s": 3.410249860280601e-11,
+        "mean_estimated_minus_optical_angle_deg": -4.993307123104649,
+        "intensity_rms_vs_inferred_angle_model": 0.061437752697230306
+      },
+      "analysis": {
+        "mode": "SIMULATED",
+        "measured_hardware": false,
+        "created_utc": "2026-11-28T20:25:21.543000+00:00",
+        "input_sha256": "3d1da560db21fd29557790f966d0696eb9c3ec15856a3f1042ee7994540ef802",
+        "input_bytes": 166401,
+        "manifest_sha256": "baa97668a623dba35829f7955b368e32b0bdbdb2c2d54f46e09f5ad6a753b3cf",
+        "motion_phase": "COMPLETED",
+        "acquisition_metrics": {
+          "mode": "SIMULATED",
+          "reconstruction": "PENDING",
+          "virtual_duration_s": 38.535,
+          "valid_samples": 239,
+          "rejected_samples": 1,
+          "expected_exposures": 240,
+          "cadence_source": "INDEPENDENT_SIMULATED_DETECTOR",
+          "collection_gate": "SIMULATED endpoint mechanical truth in plateau at exposure end while SCAN/RUNNING",
+          "pending_exposures": 0,
+          "detector_capture_complete": true,
+          "association_complete": false,
+          "received_exposures": 240,
+          "missing_exposures": 0,
+          "valid_segment_gaps": 0,
+          "valid_midpoint_span_deg": 714.0,
+          "contiguous_midpoint_coverage_deg": 714.0,
+          "estimated_plateau_coverage_deg": -714.0,
+          "mean_estimated_speed_deg_s": -30.0,
+          "mean_true_optical_speed_deg_s": -29.99999999999615,
+          "estimated_speed_ripple_deg_s": 0.0,
+          "true_speed_ripple_deg_s": 3.410249860280601e-11,
+          "mean_estimated_minus_optical_angle_deg": -4.993307123104649,
+          "intensity_rms_vs_inferred_angle_model": 0.061437752697230306
+        },
+        "input_integrity": "FINALIZED_HASH_MATCH",
+        "observed_acquisition_identities": [
+          {
+            "experiment_id": "4ccdbf2d647c4bf293278feb26d5aeb4",
+            "boot_id": "72aedc64e3ad4bcfa018c5ac99b1f320",
+            "session_id": "5d0663eb783c475c833064b25d52ab72",
+            "arm_generation": "3",
+            "motion_id": "5",
+            "reference_epoch": "66666666666666666666666666666666",
+            "config_id": "88888888888888888888888888888888",
+            "calibration_id": "99999999999999999999999999999999"
+          }
+        ],
+        "analysis": {
+          "mode": "SIMULATED",
+          "analysis": "ideal-qwp-exposure-averaged-stokes-v1",
+          "angle_source": "ENCODER_INFERRED_WITH_EXPLICIT_ZERO",
+          "calibration_id": "ASSUMED_V33_FIXTURE_ZERO_PLUS_5",
+          "zero_offset_deg": 5,
+          "analyzer_deg": 0,
+          "convention": "S3=2 Im(Ex conj(Ey)); Jones slow-axis phase +pi/2",
+          "acquisition_identity": [
+            "4ccdbf2d647c4bf293278feb26d5aeb4",
+            "72aedc64e3ad4bcfa018c5ac99b1f320",
+            "5d0663eb783c475c833064b25d52ab72",
+            "3",
+            "5",
+            "66666666666666666666666666666666",
+            "88888888888888888888888888888888",
+            "99999999999999999999999999999999"
+          ],
+          "valid_samples": 239,
+          "flagged_samples": 1,
+          "rank": 4,
+          "condition": 3.612456796389059,
+          "valid_midpoint_span_deg": 713.9999999999999,
+          "contiguous_midpoint_coverage_deg": 714.0,
+          "valid_segment_gaps": 0,
+          "temporal_gap_count": 0,
+          "declared_period_us": 100000,
+          "stokes": [
+            1.000004637650538,
+            0.9999907381721366,
+            0.00046724444343412364,
+            1.5114165452199082e-09
+          ],
+          "stokes_units": "uncalibrated incident-intensity-equivalent a.u. in ideal gain model",
+          "stokes_covariance": [
+            [
+              3.8410919937680456e-17,
+              -5.134668553147093e-17,
+              -5.263784128153206e-20,
+              1.3276090923331459e-20
+            ],
+            [
+              -5.134668553147093e-17,
+              1.0310999545607981e-16,
+              2.184712408449184e-19,
+              -5.51010611700473e-20
+            ],
+            [
+              -5.263784128153202e-20,
+              2.1847124084491825e-19,
+              1.0236524693428087e-16,
+              -1.4971905111753282e-20
+            ],
+            [
+              1.3276090923331459e-20,
+              -5.51010611700473e-20,
+              -1.497190511175328e-20,
+              2.557954607597958e-17
+            ]
+          ],
+          "normalized_covariance": [
+            [
+              2.4420952618576396e-16,
+              3.130437453690276e-19,
+              -6.837619769251095e-20
+            ],
+            [
+              3.130437453690274e-19,
+              1.0236435504680953e-16,
+              -1.497796923052051e-20
+            ],
+            [
+              -6.837619769251096e-20,
+              -1.4977969230520507e-20,
+              2.5579308819598673e-17
+            ]
+          ],
+          "direction": -1,
+          "normalized_stokes": [
+            0.9999861005860592,
+            0.0004672422765277285,
+            1.5114095358306611e-09
+          ],
+          "dop": 0.999986209745243,
+          "residual_rms": 2.7466795126536738e-08,
+          "stokes_standard_error": [
+            6.1976543899833955e-09,
+            1.0154309206247356e-08,
+            1.0117571197391243e-08,
+            5.057622571523065e-09
+          ],
+          "normalized_standard_error": [
+            1.562720468240446e-08,
+            1.0117527121130416e-08,
+            5.057599116141835e-09
+          ],
+          "dop_standard_error": 1.562721305147762e-08,
+          "flags": [
+            "FLAGGED_EXPOSURES_EXCLUDED"
+          ],
+          "uncertainty_model": "IID intensity noise only; excludes angle/clock/calibration/model systematics",
+          "measured_hardware": false
+        }
+      }
+    }
+  ],
+  "analysis_workflow": "SAVED_SEPARATE_ANALYSIS_SIDECAR"
+}

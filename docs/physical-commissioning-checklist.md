@@ -73,3 +73,15 @@ The first useful handoff is items **1–6** above: board labels, saved original
 sketch, documented encoder wiring/levels, actual driver wiring/ratings and the
 independent energy-isolation design. Software can continue offline while those
 unknowns are recorded; no physical action is performed automatically.
+
+## Dated evidence correction — 2026-11-28
+
+[ChatGPT-reported archive inspection](hardware-evidence-20261128.md) recovered
+Test1.ino source and a PM103A/S122C 795 nm historical header. The original private
+sketch must still be preserved and its installed match remains UNKNOWN. Its
+reported reset-time full-HIGH automatic sequence makes verified motor-energy
+isolation essential before any later authorized connection/reset/port opening.
+Do not test the sequence to identify it. Earlier PA100USB references are historical
+and corrected by that evidence record; current optical interface remains UNKNOWN.
+V3.3 driver60/driven36 ratio0.6, mesh-1 is explicitly ASSUMED_INSTALLED_SIMULATION;
+actual installation, zero and encoder sign/scaling still require evidence.

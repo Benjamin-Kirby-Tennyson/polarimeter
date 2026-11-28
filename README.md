@@ -8,13 +8,17 @@ simulation and parser behavior are preserved; hardware acquisition is locked.
 Phase 2 [hardware discovery and integration readiness](docs/hardware-readiness.md)
 records the current USB inventory, communication-code audit, physical wiring
 checklist, passive-observation plan and future measurement/encoder timing design.
-The CP2102 and touchscreen are identified; no separate USB optical measurement
-device is positively identified. The latest [Stage 6 report](docs/offline-stage6.md) records **189 passing Pi tests**,
-including eleven mapped GUI tests, raw mock encoder/reference integration and an
-ordered parser/controller endpoint. Separate [Stokes analysis](docs/simulated-stokes-analysis.md)
-saves hashed result sidecars. Hosted build/conformance evidence is linked in the
-report. Use the [commissioning checklist](docs/physical-commissioning-checklist.md)
-to record the remaining board, encoder, wiring and isolation evidence.
+The CP2102 and touchscreen are identified; the current optical interface remains
+unknown. The latest [Stage 7 report](docs/offline-stage7.md) records **195 passing
+Pi tests**, fixture-only target trajectory/PI, corrected V3.3 assumed-installed
+60→36 external gearing, and 10/50 Hz optical simulations in both directions.
+[Recovered historical evidence](docs/hardware-evidence-20261128.md) is attributed
+to ChatGPT's source inspection; installed firmware is still unknown and the old
+sketch reportedly auto-starts motion on reset. Separate
+[Stokes analysis](docs/simulated-stokes-analysis.md) saves hashed result sidecars.
+Use the [board integration plan](docs/board-integration-plan.md) and
+[commissioning checklist](docs/physical-commissioning-checklist.md) for remaining
+board, encoder, wiring, mechanical and energy-isolation evidence.
 
 ## Launch the touchscreen interface
 
@@ -45,7 +49,8 @@ motor commands, flashes firmware or falls back to simulation.
 - **Rotation lab:** open the separate simulated motor/encoder/PI workflow.
   **Start 3-turn scan** performs one bounded 0–1080° transaction with a
   constant-speed acquisition plateau, streamed encoder/exposure CSV and a session
-  manifest in `data/simulated-rotation/`. Settings are invented simulation fixtures,
+  manifest in `data/simulated-rotation/`. V3.3 mechanics are assumed installed;
+  control and encoder settings are invented simulation fixtures,
   not hardware tuning. Requested angle, encoder estimate and optical truth remain
   separate; Stokes reconstruction is pending. **Cancel scan** requests local
   simulated output inhibition; it does not establish physical stopping.
@@ -77,7 +82,7 @@ timing. No live serial backend is enabled.
 For an accelerated, explicitly simulated end-to-end run without Tk:
 
 ```bash
-.venv/bin/python -B -m polarimeter_rotation_session --simulate --data-dir data
+.venv/bin/python -B -m polarimeter_rotation_session --simulate --direction 1 --detector-hz 50 --data-dir data
 ```
 
 ## Display and finger-input verification
