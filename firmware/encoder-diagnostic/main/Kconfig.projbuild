@@ -1,0 +1,5 @@
+menu "QWP inhibited encoder diagnostic architecture"
+config QWP_ENCODER_DIAGNOSTIC_COMPILE_ONLY
+    bool "Compile-only raw-count diagnostic (no live input or output)"
+    default y
+endmenu

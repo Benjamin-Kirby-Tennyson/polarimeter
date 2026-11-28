@@ -1,0 +1,214 @@
+{
+  "date": "2026-11-28",
+  "mode": "OFFLINE_COMPILE_ONLY",
+  "source_commit": "3aadc12a5c318813d323c468fea9f9eebe930807",
+  "run_url": "https://github.com/Benjamin-Kirby-Tennyson/polarimeter/actions/runs/46193326842",
+  "target_execution": "NOT_PERFORMED",
+  "physical_validation": "NOT_PERFORMED",
+  "ports_opened": false,
+  "flashed": false,
+  "peripherals_allocated": false,
+  "motor_energized": false,
+  "pi_compilation": false,
+  "python_application_changed": false,
+  "prior_pi_suite": {
+    "stage": 7,
+    "passed": 195,
+    "gui": 11,
+    "rerun_in_stage8": false
+  },
+  "artifacts": {
+    "native": {
+      "artifact_id": 15283015058,
+      "artifact_sha256": "4afd49c161114c60f2d1efce60b54b63024214c12339d4d4391606767124cc3c",
+      "archive_bytes": 2808194,
+      "status": "PASSED",
+      "component_hashes": {
+        "native-conformance": "6940f48a7516f9f803a5be1f031e56d4da790799acdccfaec2e49e1ac2b1bc0f",
+        "native-encoder-diagnostic": "349711ced239474110dd68cc2ae9238d69841a61135a080d6398c1a4ef72e3ab"
+      },
+      "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "controller_motion": {
+        "passed": 54273,
+        "failed": 0,
+        "log": "Native object bytes: Json=8232 Controller=1424 Endpoint=6008 RawSample=56\nMotion checkpoint max deltas: duty=3.33333e-09 angle=3.33334e-09 velocity=3.33335e-09\nSIMULATED native conformance: passed=54273 failed=0\n"
+      },
+      "encoder_diagnostic": {
+        "passed": 24,
+        "failed": 0,
+        "log": "COMPILE_ONLY encoder diagnostic: passed=24 failed=0\nCountObserver object bytes=64\n"
+      },
+      "sanitizers": [
+        "address",
+        "undefined"
+      ]
+    },
+    "mock": {
+      "artifact_id": 15282965600,
+      "artifact_sha256": "9e412f8f52416595376ca2130aea64fd788a2b7a919eea1ecdd928846b1dac55",
+      "archive_bytes": 4506863,
+      "status": "PASSED",
+      "component_hashes": {
+        "qwp_compile_only_mock.bin": "bea46f7883a3098cf1b425490ef6bd180600c4e56d50fd046945e72324dec277",
+        "qwp_compile_only_mock.elf": "fa34fd6d7472056b0c4ba48b95c1730fef4208eac9c22c4a8a5572701c28fb0c",
+        "qwp_compile_only_mock.map": "013d8fbb51892d198aa62fc4c47f89afce3f17a2be32ce72f3e8ba8d7b26332b"
+      },
+      "compiler": "xtensa-esp-elf-g++ (crosstool-NG esp-13.2.0_20240530) 13.2.0",
+      "sdk_version": "ESP-IDF v5.3.4",
+      "sdk_commit": "1b459d9c4950395dec12ce19256c73f9a41e306f",
+      "size_report": "Executing action: size\nRunning ninja in directory /__w/polarimeter/polarimeter/firmware/build\nExecuting \"ninja all\"...\n[1/4] cd /__w/polarimeter/polarimeter/firmware/build/esp-idf/esptool_py && /opt/esp/python_env/idf5.3_py3.10_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /__w/polarimeter/polarimeter/firmware/build/partition_table/partition-table.bin /__w/polarimeter/polarimeter/firmware/build/qwp_compile_only_mock.bin\nqwp_compile_only_mock.bin binary size 0xced40 bytes. Smallest app partition is 0x100000 bytes. 0x312c0 bytes (19%) free.\n[2/4] Performing build step for 'bootloader'\n[1/1] cd /__w/polarimeter/polarimeter/firmware/build/bootloader/esp-idf/esptool_py && /opt/esp/python_env/idf5.3_py3.10_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /__w/polarimeter/polarimeter/firmware/build/bootloader/bootloader.bin\nBootloader binary size 0x68b0 bytes. 0x750 bytes (7%) free.\n[3/4] No install step for 'bootloader'\n[4/4] Completed 'bootloader'\nRunning ninja in directory /__w/polarimeter/polarimeter/firmware/build\nExecuting \"ninja size\"...\n[0/1] cd /__w/polarimeter/polarimeter/firmware/build && /opt/esp/tools/cmake/3.30.2/bin/cmake -D \"IDF_SIZE_TOOL=/opt/esp/python_env/idf5.3_py3.10_env/bin/python;-m;esp_idf_size\" -D MAP_FILE=/__w/polarimeter/polarimeter/firmware/build/qwp_compile_only_mock.map -D OUTPUT_JSON= -P /opt/esp/idf/tools/cmake/run_size_tool.cmake\n                             Memory Type Usage Summary                              \n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Memory Type/Section   \u2503 Used [bytes] \u2503 Used [%] \u2503 Remain [bytes] \u2503 Total [bytes] \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 Flash Code            \u2502       648970 \u2502          \u2502                \u2502               \u2502\n\u2502    .text              \u2502       648970 \u2502          \u2502                \u2502               \u2502\n\u2502 Flash Data            \u2502       144040 \u2502          \u2502                \u2502               \u2502\n\u2502    .rodata            \u2502       143784 \u2502          \u2502                \u2502               \u2502\n\u2502    .appdesc           \u2502          256 \u2502          \u2502                \u2502               \u2502\n\u2502 IRAM                  \u2502        45610 \u2502     34.8 \u2502          85462 \u2502        131072 \u2502\n\u2502    .text              \u2502        44583 \u2502    34.01 \u2502                \u2502               \u2502\n\u2502    .vectors           \u2502         1027 \u2502     0.78 \u2502                \u2502               \u2502\n\u2502 DRAM                  \u2502        10736 \u2502     5.94 \u2502         170000 \u2502        180736 \u2502\n\u2502    .data              \u2502         8432 \u2502     4.67 \u2502                \u2502               \u2502\n\u2502    .bss               \u2502         2304 \u2502     1.27 \u2502                \u2502               \u2502\n\u2502 RTC SLOW              \u2502           24 \u2502     0.29 \u2502           8168 \u2502          8192 \u2502\n\u2502    .rtc_slow_reserved \u2502           24 \u2502     0.29 \u2502                \u2502               \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\nTotal image size: 847052 bytes (.bin may be padded larger)\nNote: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and application configuration. The total flash size available for the application is not included by default, as it cannot be reliably determined due to the presence of other data like the bootloader, partition table, and application partition size.\n",
+      "component_bytes": {
+        "qwp_compile_only_mock.bin": 847168,
+        "qwp_compile_only_mock.elf": 13038944,
+        "qwp_compile_only_mock.map": 3526774
+      },
+      "compiler_stack_estimates": [
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/motion_test.hpp:18:26:qwp::MotionCheckResult qwp::motion_conformance()",
+          "bytes": 6672,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/schema.hpp:22:13:bool qwp::admit_candidate(std::string_view, Command&)",
+          "bytes": 6640,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/selftest.hpp:11:23:qwp::SelfTestResult qwp::selftest()",
+          "bytes": 5760,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/../shared/controller-traces.hpp:674:31:void qwp::controller_trace_5(TraceResult&)",
+          "bytes": 5648,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/../shared/controller-traces.hpp:811:31:void qwp::controller_trace_6(TraceResult&)",
+          "bytes": 5648,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/../shared/controller-traces.hpp:1900:31:void qwp::controller_trace_15(TraceResult&)",
+          "bytes": 5648,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/../shared/controller-traces.hpp:2602:31:void qwp::controller_trace_21(TraceResult&)",
+          "bytes": 5648,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/../shared/controller-traces.hpp:2711:31:void qwp::controller_trace_22(TraceResult&)",
+          "bytes": 5648,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/../shared/controller-traces.hpp:2721:31:void qwp::controller_trace_23(TraceResult&)",
+          "bytes": 5648,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/../shared/controller-traces.hpp:3082:31:void qwp::controller_trace_25(TraceResult&)",
+          "bytes": 5648,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/../shared/controller-traces.hpp:3965:31:void qwp::controller_trace_32(TraceResult&)",
+          "bytes": 5648,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/../shared/controller-traces.hpp:4100:31:void qwp::controller_trace_33(TraceResult&)",
+          "bytes": 5648,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/../shared/controller-traces.hpp:4322:31:void qwp::controller_trace_34(TraceResult&)",
+          "bytes": 5648,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/../shared/controller-traces.hpp:4595:31:void qwp::controller_trace_36(TraceResult&)",
+          "bytes": 5648,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/main/../shared/controller-traces.hpp:4976:31:void qwp::controller_trace_38(TraceResult&)",
+          "bytes": 5648,
+          "qualifier": "static"
+        }
+      ],
+      "stack_evidence_sha256": "3ec4abab30a2df4ad24644e7e850801e9344ee3489a58f8491fd6170cb3f9b6a",
+      "runtime_heap_or_stack_measured": false,
+      "configuration": [
+        "CONFIG_QWP_MOCK_SELFTEST=y",
+        "CONFIG_COMPILER_OPTIMIZATION_SIZE=y",
+        "CONFIG_ESP_MAIN_TASK_STACK_SIZE=32768",
+        "CONFIG_ESP_CONSOLE_NONE=y"
+      ]
+    },
+    "diagnostic": {
+      "artifact_id": 15282454017,
+      "artifact_sha256": "f2a4bfcbe1489adcd6a0521e724e172a68dcb5b05f7cd32bde4411dbd79d037d",
+      "archive_bytes": 1113547,
+      "status": "PASSED",
+      "component_hashes": {
+        "qwp_encoder_diagnostic_compile_only.bin": "4521323b174732d8829b41ad13bf5b1b71cc662f4713db0dc3bcbe7b09d51bfd",
+        "qwp_encoder_diagnostic_compile_only.elf": "af0a523093fdd64574f4435178e85f39fb371d52207ab420f0e979e23dff2407",
+        "qwp_encoder_diagnostic_compile_only.map": "582700d0d04d9bc542ff436f17d0021ffd4d771d64d5561339b26416431d4079"
+      },
+      "compiler": "xtensa-esp-elf-g++ (crosstool-NG esp-13.2.0_20240530) 13.2.0",
+      "sdk_version": "ESP-IDF v5.3.4",
+      "sdk_commit": "1b459d9c4950395dec12ce19256c73f9a41e306f",
+      "size_report": "Executing action: size\nRunning ninja in directory /__w/polarimeter/polarimeter/firmware/encoder-diagnostic/build\nExecuting \"ninja all\"...\n[1/4] cd /__w/polarimeter/polarimeter/firmware/encoder-diagnostic/build/esp-idf/esptool_py && /opt/esp/python_env/idf5.3_py3.10_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /__w/polarimeter/polarimeter/firmware/encoder-diagnostic/build/partition_table/partition-table.bin /__w/polarimeter/polarimeter/firmware/encoder-diagnostic/build/qwp_encoder_diagnostic_compile_only.bin\nqwp_encoder_diagnostic_compile_only.bin binary size 0x261d0 bytes. Smallest app partition is 0x100000 bytes. 0xd9e30 bytes (85%) free.\n[2/4] Performing build step for 'bootloader'\n[1/1] cd /__w/polarimeter/polarimeter/firmware/encoder-diagnostic/build/bootloader/esp-idf/esptool_py && /opt/esp/python_env/idf5.3_py3.10_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /__w/polarimeter/polarimeter/firmware/encoder-diagnostic/build/bootloader/bootloader.bin\nBootloader binary size 0x68b0 bytes. 0x750 bytes (7%) free.\n[3/4] No install step for 'bootloader'\n[4/4] Completed 'bootloader'\nRunning ninja in directory /__w/polarimeter/polarimeter/firmware/encoder-diagnostic/build\nExecuting \"ninja size\"...\n[0/1] cd /__w/polarimeter/polarimeter/firmware/encoder-diagnostic/build && /opt/esp/tools/cmake/3.30.2/bin/cmake -D \"IDF_SIZE_TOOL=/opt/esp/python_env/idf5.3_py3.10_env/bin/python;-m;esp_idf_size\" -D MAP_FILE=/__w/polarimeter/polarimeter/firmware/encoder-diagnostic/build/qwp_encoder_diagnostic_compile_only.map -D OUTPUT_JSON= -P /opt/esp/idf/tools/cmake/run_size_tool.cmake\n                             Memory Type Usage Summary                              \n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Memory Type/Section   \u2503 Used [bytes] \u2503 Used [%] \u2503 Remain [bytes] \u2503 Total [bytes] \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 Flash Code            \u2502        68054 \u2502          \u2502                \u2502               \u2502\n\u2502    .text              \u2502        68054 \u2502          \u2502                \u2502               \u2502\n\u2502 IRAM                  \u2502        45182 \u2502    34.47 \u2502          85890 \u2502        131072 \u2502\n\u2502    .text              \u2502        44155 \u2502    33.69 \u2502                \u2502               \u2502\n\u2502    .vectors           \u2502         1027 \u2502     0.78 \u2502                \u2502               \u2502\n\u2502 Flash Data            \u2502        34356 \u2502          \u2502                \u2502               \u2502\n\u2502    .rodata            \u2502        34100 \u2502          \u2502                \u2502               \u2502\n\u2502    .appdesc           \u2502          256 \u2502          \u2502                \u2502               \u2502\n\u2502 DRAM                  \u2502        10616 \u2502     5.87 \u2502         170120 \u2502        180736 \u2502\n\u2502    .data              \u2502         8416 \u2502     4.66 \u2502                \u2502               \u2502\n\u2502    .bss               \u2502         2200 \u2502     1.22 \u2502                \u2502               \u2502\n\u2502 RTC SLOW              \u2502           24 \u2502     0.29 \u2502           8168 \u2502          8192 \u2502\n\u2502    .rtc_slow_reserved \u2502           24 \u2502     0.29 \u2502                \u2502               \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\nTotal image size: 156008 bytes (.bin may be padded larger)\nNote: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and application configuration. The total flash size available for the application is not included by default, as it cannot be reliably determined due to the presence of other data like the bootloader, partition table, and application partition size.\n",
+      "component_bytes": {
+        "qwp_encoder_diagnostic_compile_only.bin": 156112,
+        "qwp_encoder_diagnostic_compile_only.elf": 2329272,
+        "qwp_encoder_diagnostic_compile_only.map": 2035154
+      },
+      "compiler_stack_estimates": [
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/board/encoder_diagnostic_test.hpp:5:19:qwp::diagnostic::TestResult qwp::diagnostic::selftest()",
+          "bytes": 1152,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/encoder-diagnostic/main/main.cpp:12:17:void app_main()",
+          "bytes": 128,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/board/encoder_diagnostic.hpp:32:22:uint32_t qwp::diagnostic::blockers(const BoardPlan&)",
+          "bytes": 96,
+          "qualifier": "static"
+        },
+        {
+          "function": "firmware/encoder-diagnostic/build/esp-idf/main/CMakeFiles/__idf_main.dir/main.cpp.su: /__w/polarimeter/polarimeter/firmware/board/encoder_diagnostic_test.hpp:7:22:qwp::diagnostic::selftest()::<lambda(bool, const char*)>",
+          "bytes": 32,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/board/encoder_diagnostic.hpp:58:14:qwp::diagnostic::CountObserver::CountObserver(uint64_t)",
+          "bytes": 32,
+          "qualifier": "static"
+        },
+        {
+          "function": "/__w/polarimeter/polarimeter/firmware/board/encoder_diagnostic.hpp:67:10:void qwp::diagnostic::CountObserver::observe(qwp::diagnostic::Sample)",
+          "bytes": 32,
+          "qualifier": "static"
+        }
+      ],
+      "stack_evidence_sha256": "65fa782d79d49480e418ed0791ddb4b8f8c42e79772918d61990ac9433193fe1",
+      "runtime_heap_or_stack_measured": false,
+      "configuration": [
+        "CONFIG_QWP_ENCODER_DIAGNOSTIC_COMPILE_ONLY=y",
+        "CONFIG_COMPILER_OPTIMIZATION_SIZE=y",
+        "CONFIG_ESP_MAIN_TASK_STACK_SIZE=3584",
+        "CONFIG_ESP_CONSOLE_NONE=y"
+      ],
+      "disabled_mode_guard": "EXPECTED_CONFIGURATION_FAILURE_VERIFIED",
+      "disabled_mode_log_sha256": "7ca2db5b180136885828c7861171923e5d3c016b02782df2dcfe9b5872147f84"
+    }
+  }
+}
