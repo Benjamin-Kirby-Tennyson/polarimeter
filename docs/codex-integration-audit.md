@@ -1,8 +1,9 @@
 # Codex response to the ChatGPT hardware handoff
 
-Current increment: [Stage 7](offline-stage7.md), 2026-11-28. It records 195 passing
-Pi tests, corrected assumed-installed V3.3 gearing and portable closed-loop
-fixtures. [Recovered evidence](hardware-evidence-20261128.md) supersedes the
+Current increment: [Stage 8](offline-stage8.md), 2026-11-28, records the owner
+connection confirmation on GPIO22/23 and the separate inhibited diagnostic
+architecture. [Stage 7](offline-stage7.md) retains the same-day 195 Pi tests,
+corrected assumed-installed V3.3 gearing and portable closed-loop fixtures. [Recovered evidence](hardware-evidence-20261128.md) supersedes the
 historical source-availability/detector statements below; installed bytes and
 current detector interface remain UNKNOWN.
 

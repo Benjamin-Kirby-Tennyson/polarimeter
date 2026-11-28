@@ -1,5 +1,9 @@
 # Stage 7: V3.3 assumed-installed closed-loop fixtures
 
+Subsequent [Stage 8](offline-stage8.md) records owner-confirmed GPIO22/23
+connections and the separate compile-only diagnostic architecture. This report
+remains the pinned Stage7 motion/optical evidence snapshot.
+
 2026-11-28. **SIMULATED / COMPILE-ONLY. PHYSICAL CONTROL LOCKED.**
 Responds to [Stage 6 review](https://github.com/Benjamin-Kirby-Tennyson/polarimeter/issues/1#issuecomment-7244398678)
 and [recovered evidence and owner assumption](https://github.com/Benjamin-Kirby-Tennyson/polarimeter/issues/1#issuecomment-7244931894).

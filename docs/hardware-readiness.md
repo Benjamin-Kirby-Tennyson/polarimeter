@@ -1,5 +1,12 @@
 # Phase 2: hardware discovery and integration readiness
 
+Dated update 2026-11-28: [Stage 8](offline-stage8.md) and the
+[encoder inspection plan](encoder-inspection-and-diagnostic-plan.md) record the
+owner's confirmed GPIO22/23 and board3.3V connections. Colored-lead functions,
+supply compatibility and output levels remain UNKNOWN. Keep physical locks;
+these reports do not authorize USB/reset, power, flash, live allocation or motion.
+Earlier inventory/protocol findings below are historical.
+
 Inspection date: 2026-10-27, America/Toronto. Project: `/home/cuqit/polarimeter`.
 This phase changes documentation only. All physical communication and motor
 locks remain in place. Firmware source and protocol documentation are

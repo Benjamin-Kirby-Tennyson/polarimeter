@@ -95,3 +95,21 @@ only. STBY tied high remains reported, not physically verified. Use the
 [commissioning checklist](physical-commissioning-checklist.md) and the
 [proposed board integration plan](board-integration-plan.md); all real adapters
 remain locked and PR remains draft.
+
+
+## Owner-confirmed encoder connections — 2026-11-28
+
+[Owner confirmation via ChatGPT](https://github.com/Benjamin-Kirby-Tennyson/polarimeter/issues/1#issuecomment-7246206106)
+reports physically connected colored leads: red→TB6612FNG AO1, black→AO2,
+green→common GND, blue→the ESP32 3.3 V pin beside GND on the D22 side,
+yellow→D22/GPIO22, white→D23/GPIO23. These are OWNER-REPORTED PHYSICALLY
+CONNECTED routes, not verification of colored-lead electrical functions.
+GPIO22/23 replace older GPIO32/33 encoder suggestions; driver18/19/21 remains
+reported. Encoder supply compatibility, lead pinout, output topology/voltage,
+quadrature/decoder and counts/revolution remain UNKNOWN. No power/test was reported.
+
+Keep USB and motor energy disconnected pending pinout/supply/logic verification;
+independent motor-energy isolation is required before any later authorized reset
+because the recovered legacy sketch can auto-start. No flash, port opening,
+peripheral allocation or shaft/motor actuation follows from connection confirmation.
+Use the [unpowered inspection and later diagnostic plan](encoder-inspection-and-diagnostic-plan.md).

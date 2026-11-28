@@ -9,8 +9,11 @@ Phase 2 [hardware discovery and integration readiness](docs/hardware-readiness.m
 records the current USB inventory, communication-code audit, physical wiring
 checklist, passive-observation plan and future measurement/encoder timing design.
 The CP2102 and touchscreen are identified; the current optical interface remains
-unknown. The latest [Stage 7 report](docs/offline-stage7.md) records **195 passing
-Pi tests**, fixture-only target trajectory/PI, corrected V3.3 assumed-installed
+unknown. The latest [Stage 8 report](docs/offline-stage8.md) records owner-confirmed
+encoder connections on GPIO22/23, remaining electrical unknowns and a separate
+compile-only diagnostic architecture. The [inspection plan](docs/encoder-inspection-and-diagnostic-plan.md)
+lists the unpowered evidence needed next. [Stage 7](docs/offline-stage7.md) records
+**195 passing Pi tests**, fixture-only target trajectory/PI, corrected V3.3 assumed-installed
 60→36 external gearing, and 10/50 Hz optical simulations in both directions.
 [Recovered historical evidence](docs/hardware-evidence-20261128.md) is attributed
 to ChatGPT's source inspection; installed firmware is still unknown and the old

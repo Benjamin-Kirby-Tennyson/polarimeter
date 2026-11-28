@@ -85,3 +85,13 @@ Do not test the sequence to identify it. Earlier PA100USB references are histori
 and corrected by that evidence record; current optical interface remains UNKNOWN.
 V3.3 driver60/driven36 ratio0.6, mesh-1 is explicitly ASSUMED_INSTALLED_SIMULATION;
 actual installation, zero and encoder sign/scaling still require evidence.
+
+
+## Owner-reported connected routing — 2026-11-28
+
+The [new diagnostic/inspection plan](encoder-inspection-and-diagnostic-plan.md)
+supersedes the earlier unspecified/32–33 encoder routing: owner reports yellow
+on22, white on23, blue on the board3.3V pin, green on commonGND, red onAO1, black
+onAO2. Electrical functions/voltage compatibility remain unknown. Follow its
+concrete unpowered evidence list; do not energize, connect USB, flash, allocate
+live peripherals or move shafts based on this wiring confirmation.
