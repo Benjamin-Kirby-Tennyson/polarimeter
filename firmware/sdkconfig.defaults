@@ -6,3 +6,7 @@ CONFIG_ESP_CONSOLE_UART_CUSTOM=n
 CONFIG_ESP_MAIN_TASK_STACK_SIZE=32768
 CONFIG_COMPILER_CXX_EXCEPTIONS=y
 CONFIG_QWP_MOCK_SELFTEST=y
+# Keep the expanded self-test image within the existing mock app partition.
+# This is a compile-only size policy, not a flash/board configuration claim.
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_COMPILER_OPTIMIZATION_DEBUG=n
