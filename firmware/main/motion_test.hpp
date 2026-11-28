@@ -55,6 +55,7 @@ bool seen=false,ended=false;
         double duty=0,vsum=0,vmin=INFINITY,vmax=-INFINITY,max_duty=0,error=NAN,stop_angle=0,coast=0;
 unsigned n=0,saturated=0;
         std::string final_state;
+        std::set<std::string> faults_at_end;
         std::size_t checkpoint=0;
         auto send=[&](const std::string& kind,const std::string& extra=""){
             const bool heartbeat=kind=="HEARTBEAT";
@@ -104,6 +105,7 @@ duty=0;
 done=now;
 ended=true;
 final_state=c.state;
+faults_at_end=c.faults;
                 error=c.fresh(true)?*c.encoder.angle-expected.direction*1080:NAN;
                 stop_angle=plant.qwp;
 for(int i=0;
@@ -136,6 +138,7 @@ saturated+=loop.pi.saturated;
                 ended=true;
 done=now;
 final_state=c.state;
+faults_at_end=c.faults;
 stop_angle=plant.qwp;
                 error=c.fresh(true)?*c.encoder.angle-expected.direction*1080:NAN;
             }
@@ -146,7 +149,7 @@ break;
         }
         check(ended&&final_state==expected.state,expected.name);
         std::string fault_names;
-        for(const auto& fault:c.faults){if(!fault_names.empty())fault_names+='|';fault_names+=fault;}
+        for(const auto& fault:faults_at_end){if(!fault_names.empty())fault_names+='|';fault_names+=fault;}
         check(fault_names==expected.faults&&checkpoint==expected.checkpoint_count,expected.name);
         check((c.terminal.present?c.terminal.outcome:"")==std::string(expected.terminal),expected.name);
         check(done>=expected.end_time?done-expected.end_time<=5000:expected.end_time-done<=5000,expected.name);

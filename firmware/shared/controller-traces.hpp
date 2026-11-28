@@ -58,7 +58,7 @@ inline constexpr std::uint8_t trace_frame_49[]={81,87,80,49,32,49,56,49,32,123,3
 inline constexpr std::uint8_t trace_frame_50[]={81,87,80,49,32,50,54,55,32,123,34,98,111,111,116,95,105,100,34,58,34,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,34,44,34,99,104,97,108,108,101,110,103,101,34,58,34,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,54,54,34,44,34,99,111,110,102,105,103,95,105,100,34,58,34,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,34,44,34,109,111,100,101,34,58,34,83,73,77,85,76,65,84,69,68,34,44,34,110,111,116,95,97,102,116,101,114,95,117,115,34,58,34,51,49,53,48,48,48,34,44,34,114,101,113,117,101,115,116,95,105,100,34,58,34,54,34,44,34,115,101,115,115,105,111,110,95,105,100,34,58,34,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,54,52,34,44,34,116,121,112,101,34,58,34,65,82,77,34,44,34,118,34,58,49,125,32,53,57,49,57,57,51,68,50,10};
 inline constexpr std::uint8_t trace_frame_51[]={81,87,80,49,32,52,51,51,32,123,34,98,111,111,116,95,105,100,34,58,34,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,34,44,34,99,111,110,102,105,103,34,58,123,34,99,97,108,105,98,114,97,116,105,111,110,95,105,100,34,58,34,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,34,44,34,99,111,110,102,105,103,95,105,100,34,58,34,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,34,44,34,99,111,117,110,116,115,95,112,101,114,95,113,119,112,95,114,101,118,34,58,49,48,56,48,48,48,44,34,109,97,120,95,97,99,99,101,108,101,114,97,116,105,111,110,95,100,101,103,95,115,50,34,58,49,48,48,44,34,109,97,120,95,97,110,103,108,101,95,100,101,103,34,58,55,50,48,44,34,109,97,120,95,115,112,101,101,100,95,100,101,103,95,115,34,58,54,48,44,34,109,105,110,95,97,110,103,108,101,95,100,101,103,34,58,45,51,54,48,125,44,34,99,111,110,102,105,103,95,103,101,110,101,114,97,116,105,111,110,34,58,34,49,34,44,34,109,111,100,101,34,58,34,83,73,77,85,76,65,84,69,68,34,44,34,110,111,116,95,97,102,116,101,114,95,117,115,34,58,34,50,50,48,48,48,48,34,44,34,114,101,113,117,101,115,116,95,105,100,34,58,34,52,34,44,34,115,101,115,115,105,111,110,95,105,100,34,58,34,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,54,52,34,44,34,116,121,112,101,34,58,34,67,79,78,70,73,71,85,82,69,34,44,34,118,34,58,49,125,32,56,69,56,55,51,69,69,48,10};
 inline constexpr std::uint8_t trace_frame_52[]={81,87,80,49,32,49,56,49,32,123,34,98,111,111,116,95,105,100,34,58,34,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,34,44,34,109,111,100,101,34,58,34,83,73,77,85,76,65,84,69,68,34,44,34,110,111,116,95,97,102,116,101,114,95,117,115,34,58,34,51,48,53,48,48,48,34,44,34,114,101,113,117,101,115,116,95,105,100,34,58,34,52,34,44,34,115,101,115,115,105,111,110,95,105,100,34,58,34,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,54,52,34,44,34,116,121,112,101,34,58,34,67,76,69,65,82,95,70,65,85,76,84,34,44,34,118,34,58,49,125,32,48,69,70,69,67,51,53,65,10};
-inline TraceResult controller_traces(){TraceResult summary;
+[[gnu::noinline]] inline void controller_trace_0(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -200,7 +200,8 @@ endpoint.cycle(100000ULL,std::optional<RawSample>{RawSample{100000ULL,0LL,"aaaaa
 const Expected expected{"STOPPED",4ULL,1ULL,"00000000000000000000000000000064","00000000000000000000000000000066",0ULL,0ULL,false,{},{"ACCEPTED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","CANCELLED",3ULL,5ULL,95000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="retry-stop:21";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_1(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -308,7 +309,8 @@ endpoint.cycle(75000ULL,std::optional<RawSample>{RawSample{75000ULL,0LL,"aaaaaaa
 const Expected expected{"STOPPED",3ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},{"INHIBIT_REQUESTED","BATCH_INHIBITED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="stop-arm:16";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_2(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -416,7 +418,8 @@ endpoint.cycle(75000ULL,std::optional<RawSample>{RawSample{75000ULL,0LL,"aaaaaaa
 const Expected expected{"STOPPED",3ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},{"BATCH_INHIBITED","INHIBIT_REQUESTED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="arm-stop:16";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_3(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -524,7 +527,8 @@ endpoint.cycle(75000ULL,std::optional<RawSample>{RawSample{75000ULL,0LL,"aaaaaaa
 const Expected expected{"CONFIGURED",2ULL,1ULL,"00000000000000000000000000000064","00000000000000000000000000000065",0ULL,0ULL,false,{},{"MULTIPLE_STATE_CHANGES","MULTIPLE_STATE_CHANGES"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="multi-change:16";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_4(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -666,7 +670,8 @@ endpoint.cycle(100000ULL,std::optional<RawSample>{RawSample{100000ULL,0LL,"aaaaa
 const Expected expected{"STOPPED",4ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},{"INHIBIT_REQUESTED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","CANCELLED",3ULL,5ULL,100000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="heartbeat-scope:21";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_5(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -802,7 +807,8 @@ endpoint.cycle(95000ULL,std::optional<RawSample>{RawSample{95000ULL,0LL,"aaaaaaa
 const Expected expected{"DISARMED",6ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},{"ACCEPTED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,85000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="protocol-recovery:20";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_6(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -923,7 +929,8 @@ endpoint.cycle(85000ULL,std::optional<RawSample>{RawSample{85000ULL,0LL,"aaaaaaa
 const Expected expected{"FAULT",4ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"ID_CONFLICT"},{"BATCH_INHIBITED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,85000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="id-conflict:18";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_7(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -1043,7 +1050,8 @@ endpoint.cycle(275000ULL,std::optional<RawSample>{RawSample{275000ULL,0LL,"aaaaa
 const Expected expected{"FAULT",6ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"CONTROL_DEADLINE","FEEDBACK","LEASE_EXPIRED"},{},"",false,false,false,std::nullopt,std::nullopt,Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,275000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="lease-boundary:18";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_8(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -1163,7 +1171,8 @@ endpoint.cycle(90000ULL,std::optional<RawSample>{RawSample{90000ULL,0LL,"aaaaaaa
 const Expected expected{"FAULT",4ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"MOTION_DURATION"},{},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,90000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="duration-boundary:18";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_9(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -1277,7 +1286,8 @@ endpoint.cycle(80000ULL,std::optional<RawSample>{RawSample{80000ULL,0LL,"aaaaaaa
 const Expected expected{"DISARMED",3ULL,1ULL,"00000000000000000000000000000066","",0ULL,0ULL,false,{},{"WRONG_SESSION"},"",false,false,false,std::nullopt,std::nullopt,Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="stale-session:17";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_10(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -1419,7 +1429,8 @@ endpoint.cycle(100000ULL,std::optional<RawSample>{RawSample{100000ULL,0LL,"aaaaa
 const Expected expected{"STOPPED",5ULL,1ULL,"00000000000000000000000000000064","00000000000000000000000000000067",0ULL,0ULL,false,{},{"ACCEPTED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","COMPLETED",3ULL,5ULL,85000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="completion-recovery:21";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_11(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -1525,7 +1536,8 @@ endpoint.cycle(69999ULL,std::optional<RawSample>{RawSample{69999ULL,0LL,"aaaaaaa
 const Expected expected{"FAULT",3ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"CLOCK"},{},"",false,false,false,std::nullopt,std::nullopt,Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="backward-clock:16";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_12(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -1654,7 +1666,8 @@ endpoint.cycle(85000ULL,std::optional<RawSample>{RawSample{85000ULL,0LL,"aaaaaaa
 const Expected expected{"FAULT",4ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"RX_OVERFLOW"},{},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,85000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="rx-overflow:18";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_13(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -1776,7 +1789,8 @@ endpoint.cycle(85000ULL,std::optional<RawSample>{RawSample{85000ULL,0LL,"aaaaaaa
 const Expected expected{"FAULT",5ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"TX_OVERFLOW"},{},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,85000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="tx-overflow:18";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_14(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -1882,7 +1896,8 @@ endpoint.cycle(18446744073709551605ULL,std::optional<RawSample>{RawSample{184467
 const Expected expected{"FAULT",4ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"FEEDBACK","TIME_OVERFLOW"},{},"",false,false,false,std::nullopt,std::nullopt,Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="time-overflow:16";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_15(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -2003,7 +2018,8 @@ endpoint.cycle(85000ULL,std::optional<RawSample>{RawSample{85000ULL,0LL,"aaaaaaa
 const Expected expected{"FAULT",4ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"ID_CONFLICT"},{"BATCH_INHIBITED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,85000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="whitespace-conflict:18";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_16(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -2125,7 +2141,8 @@ endpoint.cycle(85000ULL,std::optional<RawSample>{RawSample{85000ULL,0LL,"aaaaaaa
 const Expected expected{"RUNNING",3ULL,1ULL,"00000000000000000000000000000064","",230000ULL,1080000ULL,true,{},{"WRONG_ARM_OR_SESSION","ACCEPTED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="stale-current-hb:18";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_17(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -2247,7 +2264,8 @@ endpoint.cycle(85000ULL,std::optional<RawSample>{RawSample{85000ULL,0LL,"aaaaaaa
 const Expected expected{"RUNNING",3ULL,1ULL,"00000000000000000000000000000064","",230000ULL,1080000ULL,true,{},{"ACCEPTED","WRONG_ARM_OR_SESSION"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="current-stale-hb:18";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_18(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -2355,7 +2373,8 @@ endpoint.cycle(75000ULL,std::optional<RawSample>{RawSample{75000ULL,0LL,"aaaaaaa
 const Expected expected{"STOPPED",3ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},{"INHIBIT_REQUESTED","BATCH_INHIBITED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="stop-same-id:16";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_19(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -2463,7 +2482,8 @@ endpoint.cycle(75000ULL,std::optional<RawSample>{RawSample{75000ULL,0LL,"aaaaaaa
 const Expected expected{"STOPPED",3ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},{"BATCH_INHIBITED","INHIBIT_REQUESTED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="same-id-stop:16";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_20(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -2578,7 +2598,8 @@ endpoint.cycle(80000ULL,std::optional<RawSample>{RawSample{80000ULL,0LL,"aaaaaaa
 const Expected expected{"DISARMED",4ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},{"ACCEPTED","RETRY:ACCEPTED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="duplicate-disarm:17";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_21(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -2686,7 +2707,8 @@ endpoint.cycle(75000ULL,std::optional<RawSample>{RawSample{75000ULL,0LL,"aaaaaaa
 const Expected expected{"FAULT",3ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"IDENTITY"},{"REJECTED","REJECTED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="multiple-hello:16";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_22(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",18446744073709551615ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -2695,7 +2717,8 @@ endpoint.cycle(0ULL,std::optional<RawSample>{RawSample{0ULL,0LL,"aaaaaaaaaaaaaaa
 const Expected expected{"FAULT",3ULL,0ULL,"","",0ULL,0ULL,false,{"IDENTITY"},{"REJECTED"},"",false,false,false,std::nullopt,std::nullopt,Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="identity-exhaustion:0";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_23(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -2887,7 +2910,8 @@ endpoint.cycle(135000ULL,std::optional<RawSample>{RawSample{135000ULL,0LL,"aaaaa
 const Expected expected{"FAULT",4ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"FEEDBACK"},{"REJECTED"},"77777777777777777777777777777777",true,true,false,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,85000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="feedback-recovery:30";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_24(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -3054,7 +3078,8 @@ endpoint.cycle(125000ULL,std::nullopt,false,8);
 const Expected expected{"CONFIGURED",2ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},{"REJECTED"},"",false,false,false,std::nullopt,std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="stale-reference:26";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_25(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -3220,7 +3245,8 @@ endpoint.cycle(120000ULL,std::optional<RawSample>{RawSample{120000ULL,0LL,"bbbbb
 const Expected expected{"FAULT",3ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"FEEDBACK_INTEGRITY"},{"REJECTED"},"77777777777777777777777777777777",true,true,false,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="continuity-reset:26";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_26(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -3326,7 +3352,8 @@ endpoint.cycle(75000ULL,std::optional<RawSample>{RawSample{75000ULL,1000000LL,"a
 const Expected expected{"FAULT",3ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"FEEDBACK_INTEGRITY"},{},"",false,false,false,std::nullopt,std::nullopt,Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="count-rate:16";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_27(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -3432,7 +3459,8 @@ endpoint.cycle(75000ULL,std::optional<RawSample>{RawSample{75000ULL,922337203685
 const Expected expected{"FAULT",3ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"FEEDBACK_INTEGRITY"},{},"",false,false,false,std::nullopt,std::nullopt,Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="signed-delta-overflow:16";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_28(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -3544,7 +3572,8 @@ endpoint.cycle(80000ULL,std::optional<RawSample>{RawSample{80000ULL,300LL,"aaaaa
 const Expected expected{"CONFIGURED",2ULL,1ULL,"00000000000000000000000000000064","00000000000000000000000000000065",0ULL,0ULL,false,{},{},"66666666666666666666666666666666",true,true,false,std::optional<double>{-2.0},std::optional<double>{-100.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="negative-direction:17";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_29(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -3692,7 +3721,8 @@ endpoint.cycle(110000ULL,std::optional<RawSample>{RawSample{110000ULL,1200LL,"aa
 const Expected expected{"CONFIGURED",2ULL,1ULL,"00000000000000000000000000000064","00000000000000000000000000000065",0ULL,0ULL,false,{},{},"66666666666666666666666666666666",true,true,false,std::optional<double>{8.0},std::optional<double>{200.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="velocity-window:23";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_30(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -3804,7 +3834,8 @@ endpoint.cycle(80000ULL,std::optional<RawSample>{RawSample{70000ULL,1LL,"aaaaaaa
 const Expected expected{"FAULT",3ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"FEEDBACK_INTEGRITY"},{},"",false,false,false,std::nullopt,std::nullopt,Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="duplicate-sample:17";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_31(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -3930,7 +3961,8 @@ const bool accepted=c.establish_reference(Reference{"777777777777777777777777777
 const Expected expected{"CONFIGURED",3ULL,2ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},c.outcomes,"",true,false,false,std::nullopt,std::optional<double>{0.0},Terminal{}};
 if(accepted==false && matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="calibration-change:19";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_32(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -4064,7 +4096,8 @@ endpoint.cycle(95000ULL,std::optional<RawSample>{RawSample{95000ULL,0LL,"aaaaaaa
 const Expected expected{"DISARMED",6ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},{"ACCEPTED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,85000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="external-release:20";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_33(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -4285,7 +4318,8 @@ endpoint.cycle(165000ULL,std::optional<RawSample>{RawSample{165000ULL,98000LL,"a
 const Expected expected{"DISARMED",5ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},{"ACCEPTED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{653.3333333333334},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="travel-recovery:35";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_34(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -4435,7 +4469,8 @@ endpoint.cycle(100000ULL,std::optional<RawSample>{RawSample{100000ULL,0LL,"aaaaa
 const Expected expected{"DISARMED",5ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},{"ACCEPTED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,85000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="overflow-recovery:21";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_35(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -4556,7 +4591,8 @@ c.complete_fixture_only(85000ULL);
 const Expected expected{"FAULT",4ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"EXTERNAL_INHIBIT"},{},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,85000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="fault-terminal-precedence:18";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_36(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -4737,7 +4773,8 @@ endpoint.cycle(130000ULL,std::optional<RawSample>{RawSample{130000ULL,0LL,"aaaaa
 const Expected expected{"FAULT",4ULL,1ULL,"00000000000000000000000000000066","",0ULL,0ULL,false,{"SEQUENCE_EXHAUSTED"},{"REJECTED"},"77777777777777777777777777777777",true,true,false,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="request-exhaustion:28";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_37(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -4935,7 +4972,8 @@ endpoint.cycle(140000ULL,std::optional<RawSample>{RawSample{140000ULL,0LL,"aaaaa
 const Expected expected{"DISARMED",3ULL,1ULL,"00000000000000000000000000000066","",0ULL,0ULL,false,{},{"WRONG_SESSION"},"",false,false,false,std::nullopt,std::nullopt,Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="cache-scope:29";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_38(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -5101,7 +5139,8 @@ endpoint.cycle(165000ULL,std::optional<RawSample>{RawSample{165000ULL,0LL,"aaaaa
 const Expected expected{"FAULT",3ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"FEEDBACK"},{"REJECTED"},"77777777777777777777777777777777",true,true,false,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="sample-gap:26";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_39(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -5225,7 +5264,8 @@ endpoint.cycle(85000ULL,std::optional<RawSample>{RawSample{85000ULL,0LL,"aaaaaaa
 const Expected expected{"FAULT",5ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"ID_CONFLICT","SEQUENCE_EXHAUSTED"},{"BATCH_INHIBITED","STATUS","BATCH_INHIBITED","BATCH_INHIBITED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,85000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="batch-snapshot-a:18";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_40(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -5349,7 +5389,8 @@ endpoint.cycle(85000ULL,std::optional<RawSample>{RawSample{85000ULL,0LL,"aaaaaaa
 const Expected expected{"FAULT",5ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"ID_CONFLICT","SEQUENCE_EXHAUSTED"},{"BATCH_INHIBITED","BATCH_INHIBITED","STATUS","BATCH_INHIBITED"},"66666666666666666666666666666666",true,true,true,std::optional<double>{0.0},std::optional<double>{0.0},Terminal{true,"11111111111111111111111111111111","00000000000000000000000000000064","FAULT",3ULL,5ULL,85000ULL}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="batch-snapshot-b:18";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_41(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,100000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -5577,7 +5618,8 @@ endpoint.cycle(170000ULL,std::optional<RawSample>{RawSample{170000ULL,1LL,"aaaaa
 const Expected expected{"ARMED",3ULL,1ULL,"00000000000000000000000000000064","",370000ULL,0ULL,false,{},{"ACCEPTED"},"77777777777777777777777777777777",true,true,true,std::optional<double>{-0.006666666666666667},std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="reference-sign-small:36";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_42(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -5748,7 +5790,8 @@ endpoint.cycle(120000ULL,std::optional<RawSample>{RawSample{120000ULL,1LL,"aaaaa
 const Expected expected{"CONFIGURED",3ULL,2ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{},{},"77777777777777777777777777777777",true,true,false,std::optional<double>{0.0033333333333333335},std::optional<double>{0.16666666666666666},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="changed-scale-window:27";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_43(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -5962,7 +6005,8 @@ endpoint.cycle(160000ULL,std::optional<RawSample>{RawSample{160000ULL,112000LL,"
 const Expected expected{"FAULT",4ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"FEEDBACK","TRAVEL_LIMIT"},{"REJECTED"},"",true,false,true,std::nullopt,std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="combined-travel-feedback:34";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_44(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -6133,7 +6177,8 @@ endpoint.cycle(120000ULL,std::optional<RawSample>{RawSample{120000ULL,0LL,"aaaaa
 const Expected expected{"FAULT",4ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"FEEDBACK","TRAVEL_PREDICTED"},{"REJECTED"},"",true,false,true,std::nullopt,std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="combined-predicted-feedback:27";}
 }
-}
+}}
+[[gnu::noinline]] inline void controller_trace_45(TraceResult& summary){
 {MemoryEndpoint endpoint(Policy{200000ULL,200000ULL,50000ULL,20000ULL,20000000ULL},EncoderPolicy{0.1,5000000.0,10000ULL,20000ULL},"11111111111111111111111111111111",100ULL,50000);auto& c=endpoint.controller;
 {
 // Framed bytes traverse the real bounded parser/event endpoint.
@@ -6304,6 +6349,53 @@ endpoint.cycle(120000ULL,std::optional<RawSample>{RawSample{120000ULL,0LL,"aaaaa
 const Expected expected{"FAULT",4ULL,1ULL,"00000000000000000000000000000064","",0ULL,0ULL,false,{"FEEDBACK","TRAVEL_PREDICTED"},{"REJECTED"},"",true,false,true,std::nullopt,std::optional<double>{0.0},Terminal{}};
 if(matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure="combined-feedback-predicted:27";}
 }
-}
+}}
+inline TraceResult controller_traces(){TraceResult summary;
+controller_trace_0(summary);
+controller_trace_1(summary);
+controller_trace_2(summary);
+controller_trace_3(summary);
+controller_trace_4(summary);
+controller_trace_5(summary);
+controller_trace_6(summary);
+controller_trace_7(summary);
+controller_trace_8(summary);
+controller_trace_9(summary);
+controller_trace_10(summary);
+controller_trace_11(summary);
+controller_trace_12(summary);
+controller_trace_13(summary);
+controller_trace_14(summary);
+controller_trace_15(summary);
+controller_trace_16(summary);
+controller_trace_17(summary);
+controller_trace_18(summary);
+controller_trace_19(summary);
+controller_trace_20(summary);
+controller_trace_21(summary);
+controller_trace_22(summary);
+controller_trace_23(summary);
+controller_trace_24(summary);
+controller_trace_25(summary);
+controller_trace_26(summary);
+controller_trace_27(summary);
+controller_trace_28(summary);
+controller_trace_29(summary);
+controller_trace_30(summary);
+controller_trace_31(summary);
+controller_trace_32(summary);
+controller_trace_33(summary);
+controller_trace_34(summary);
+controller_trace_35(summary);
+controller_trace_36(summary);
+controller_trace_37(summary);
+controller_trace_38(summary);
+controller_trace_39(summary);
+controller_trace_40(summary);
+controller_trace_41(summary);
+controller_trace_42(summary);
+controller_trace_43(summary);
+controller_trace_44(summary);
+controller_trace_45(summary);
 return summary;}
 } // namespace qwp

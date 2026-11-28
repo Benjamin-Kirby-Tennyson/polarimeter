@@ -206,8 +206,10 @@ def cpp(data):
         'inline bool matches(const Controller& c,const Expected& e){const auto& t=c.terminal;const auto& r=e.terminal;return c.state==e.state&&c.generation==e.generation&&c.config_generation==e.config_generation&&c.session==e.session&&c.challenge==e.challenge&&c.lease==e.lease&&c.end==e.end&&c.logical_active==e.active&&!c.output.active&&c.faults==e.faults&&c.outcomes==e.outcomes&&(c.encoder.reference?c.encoder.reference->epoch:"")==e.reference&&c.fresh()==e.fresh&&c.inside()==e.inside&&c.stationary()==e.stationary&&close_value(c.encoder.angle,e.angle)&&close_value(c.encoder.velocity,e.velocity)&&t.present==r.present&&(!r.present||(t.boot==r.boot&&t.session==r.session&&t.arm==r.arm&&t.motion==r.motion&&t.time==r.time&&t.outcome==r.outcome));}']
     for frame,index in frame_map.items():
         lines.append(f'inline constexpr std::uint8_t trace_frame_{index}[]={{'+','.join(str(x) for x in bytes.fromhex(frame))+'};')
-    lines+=['inline TraceResult controller_traces(){TraceResult summary;']
-    for trace in data:
+    # Separate bounded functions prevent Xtensa literal-range overflow from one
+    # giant unrolled test function and permit independent stack inspection.
+    for trace_index,trace in enumerate(data):
+        lines += [f'[[gnu::noinline]] inline void controller_trace_{trace_index}(TraceResult& summary){{']
         initial=trace['initial'];p=initial['policy'];r=initial['readiness']
         lines+=['{MemoryEndpoint endpoint(Policy{'+','.join(u(x) for x in p.values())+'},EncoderPolicy{'+','.join([str(r['stationary_band']),str(r['max_count_rate']),u(r['stationary_dwell']),u(r['velocity_window'])])+'},'+q(initial['boot'])+','+u(initial['seed'])+',50000);auto& c=endpoint.controller;']
         for index,step in enumerate(trace['steps']):
@@ -238,7 +240,10 @@ def cpp(data):
             if 'reference' in step or 'fault' in step:values[9]='c.outcomes'
             lines+=['const Expected expected{'+','.join(values)+'};',
                 'if('+reference_accepted+'matches(c,expected)){++summary.passed;}else{++summary.failed;if(!summary.first_failure)summary.first_failure='+q(trace['name']+':'+str(index))+';}','}']
-        lines+=['}']
+        lines+=['}}']
+    lines+=['inline TraceResult controller_traces(){TraceResult summary;']
+    for trace_index in range(len(data)):
+        lines += [f'controller_trace_{trace_index}(summary);']
     return '\n'.join(lines+['return summary;}','} // namespace qwp',''])
 
 

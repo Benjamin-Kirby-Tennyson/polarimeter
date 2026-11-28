@@ -103,7 +103,7 @@ last=now;
                 else if(std::abs(velocity)>p.velocity_band&&distance<=stopping)c.fault("TRAVEL_PREDICTED");
             }
             if(c.state=="RUNNING"&&dt>0){
-                if(!c.motion||!c.fresh(true)||c.motion->reference!=c.encoder.reference->epoch)throw std::runtime_error("motion reference");
+                if(!c.motion||!c.fresh(true)||c.motion->boot!=c.boot||c.motion->session!=c.session||c.motion->arm!=c.generation||c.motion->request!=c.motion_id||c.motion->reference!=c.encoder.reference->epoch)throw std::runtime_error("motion reference");
                 const auto motion=c.motion;
                 const double angle=*c.encoder.angle,velocity=*c.encoder.velocity;
                 if(!generation||*generation!=c.generation){
