@@ -96,6 +96,13 @@ i<9;
         check(!difference(std::numeric_limits<std::int64_t>::max(),std::numeric_limits<std::int64_t>::min(),delta),"signed count overflow");
         check(difference(-10,10,delta)&&delta==-20,"signed count difference");
     }
+    {
+        MemoryEndpoint endpoint(Policy{200000,200000,50000,20000,20000000},EncoderPolicy{.1,5e6,10000,20000},"11111111111111111111111111111111",100,50000);
+        endpoint.allocation_failure();
+        endpoint.feed(vector_0,sizeof(vector_0),0);
+        endpoint.cycle(0,RawSample{0,0,"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",true,true});
+        check(endpoint.resource_failed&&endpoint.parser.fatal_timing&&!endpoint.controller.logical_active&&!endpoint.controller.output.active&&endpoint.parser.accepted==0,"resource failure latch refuses subsequent work");
+    }
     const auto traces=controller_traces();
 result.passed+=traces.passed;
 result.failed+=traces.failed;
