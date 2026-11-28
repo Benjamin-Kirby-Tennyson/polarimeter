@@ -26,6 +26,11 @@ for(int i=0;
 i<100;
 ++i)check(pi.step(100,0,.01)==.8&&pi.integral==0,"PI antiwindup");
 check(pi.step(0,0,.01)==0,"PI recovery");
+for(const double dt:std::array<double,5>{0.0,-.01,.03,NAN,INFINITY}){
+    bool rejected=false;
+    try{pi.step(1,0,dt);}catch(const std::exception&){rejected=true;}
+    check(rejected,"PI rejects invalid dt");
+}
     }
     {Trajectory t(-10,10,20,5,.1,100000,.08,2,.02);
 double previous=5;
@@ -34,7 +39,12 @@ i<30;
 ++i){const double next=t.step(0,5,.01,static_cast<std::uint64_t>(i)*10000);
 check(std::abs(next-previous)<=.200001&&next>=0,"trajectory ramp/reversal");
 previous=next;
-    }}
+    }
+    check(t.step(0,0,.01,300000)==0,"reversal stationary entry");
+    check(t.step(0,0,.01,390000)==0,"reversal dwell not elapsed");
+    check(t.step(0,0,.01,400000)==0&&t.reset_pi,"reversal dwell releases with PI reset");
+    check(t.step(0,0,.01,410000)<0,"reversal ramps opposite demand after dwell");
+    }
     for(const auto& expected:motion_cases){
         MemoryEndpoint endpoint(Policy{200000,200000,50000,20000,60000000},EncoderPolicy{.1,5e6,10000,20000},"00000000000000000000000000000064",102,50000);
         auto& c=endpoint.controller;
@@ -135,6 +145,9 @@ break;
             now+=5000;
         }
         check(ended&&final_state==expected.state,expected.name);
+        std::string fault_names;
+        for(const auto& fault:c.faults){if(!fault_names.empty())fault_names+='|';fault_names+=fault;}
+        check(fault_names==expected.faults&&checkpoint==expected.checkpoint_count,expected.name);
         check((c.terminal.present?c.terminal.outcome:"")==std::string(expected.terminal),expected.name);
         check(done>=expected.end_time?done-expected.end_time<=5000:expected.end_time-done<=5000,expected.name);
         check(metric_close(n?vsum/n:NAN,expected.mean_speed,.002)&&metric_close(n?vmax-vmin:NAN,expected.ripple,.85),expected.name);

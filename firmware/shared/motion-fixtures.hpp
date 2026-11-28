@@ -1,7 +1,7 @@
 #pragma once
 namespace qwp {
 struct ExpectedCheckpoint {std::uint64_t time;double angle,velocity,duty,truth,integral;};
-struct ExpectedMotionCase {const char* name;int direction;double load,backlash;int noise;bool stall,lease_loss,feedback_loss,missed,overspeed;const char* action;const char* state;const char* terminal;std::uint64_t end_time;double mean_speed,ripple,position_error,max_duty,coast;unsigned saturated;const ExpectedCheckpoint* checkpoints;std::size_t checkpoint_count;};
+struct ExpectedMotionCase {const char* name;int direction;double load,backlash;int noise;bool stall,lease_loss,feedback_loss,missed,overspeed;const char* action;const char* state;const char* terminal;std::uint64_t end_time;double mean_speed,ripple,position_error,max_duty,coast;unsigned saturated;const ExpectedCheckpoint* checkpoints;std::size_t checkpoint_count;const char* faults;};
 inline const ExpectedCheckpoint checkpoints_0[]={
 {100000ULL,0.0,0.0,-0.02412,0.0,0.00252},
 {500000ULL,4.63333333,23.33333333,-0.12185333,4.62551082,0.09225333},
@@ -111,19 +111,19 @@ inline const ExpectedCheckpoint checkpoints_13[]={
 {2000000ULL,93.31666667,8.33333333,0.0,93.31316416,0.0},
 };
 inline const ExpectedMotionCase motion_cases[]={
-{"forward",1,0,0,0,false,false,false,false,false,"","STOPPED","COMPLETED",38535000ULL,30.0,0.0,-0.06666667,0.14422667,0.00217543,0,checkpoints_0,sizeof(checkpoints_0)/sizeof(ExpectedCheckpoint)},
-{"reverse",-1,0,0,0,false,false,false,false,false,"","STOPPED","COMPLETED",38535000ULL,-30.0,0.0,0.06666667,0.14422667,-0.00217543,0,checkpoints_1,sizeof(checkpoints_1)/sizeof(ExpectedCheckpoint)},
-{"load",1,0.3,0,0,false,false,false,false,false,"","STOPPED","COMPLETED",38660000ULL,30.0,0.0,-0.06666667,0.43,-73.92024749,0,checkpoints_2,sizeof(checkpoints_2)/sizeof(ExpectedCheckpoint)},
-{"saturation",1,0.75,0,0,false,false,false,false,false,"","FAULT","FAULT",45075000ULL,8.26547044,0.83333333,-700.35,0.8,-191.73722998,737,checkpoints_3,sizeof(checkpoints_3)/sizeof(ExpectedCheckpoint)},
-{"backlash",1,0,1,0,false,false,false,false,false,"","STOPPED","COMPLETED",38535000ULL,30.0,0.0,-0.06666667,0.14422667,0.00217543,0,checkpoints_4,sizeof(checkpoints_4)/sizeof(ExpectedCheckpoint)},
-{"reverse-backlash",-1,0,1,0,false,false,false,false,false,"","STOPPED","COMPLETED",38535000ULL,-30.0,0.0,0.06666667,0.14422667,-0.00217543,0,checkpoints_5,sizeof(checkpoints_5)/sizeof(ExpectedCheckpoint)},
-{"noise",1,0,0,40,false,false,false,false,false,"","FAULT","FAULT",1040000ULL,NAN,NAN,-1059.36666667,0.774,5.77652104,0,checkpoints_6,sizeof(checkpoints_6)/sizeof(ExpectedCheckpoint)},
-{"stall",1,0,0,0,true,false,false,false,false,"","FAULT","FAULT",1595000ULL,NAN,NAN,-1060.95,0.798,0.0,0,checkpoints_7,sizeof(checkpoints_7)/sizeof(ExpectedCheckpoint)},
-{"stop",1,0,0,0,false,false,false,false,false,"STOP","STOPPED","CANCELLED",1500000ULL,NAN,NAN,-1045.8,0.14422667,3.60008411,0,checkpoints_8,sizeof(checkpoints_8)/sizeof(ExpectedCheckpoint)},
-{"reset",1,0,0,0,false,false,false,false,false,"HELLO","DISARMED","",1500000ULL,NAN,NAN,NAN,0.14422667,3.60008411,0,checkpoints_9,sizeof(checkpoints_9)/sizeof(ExpectedCheckpoint)},
-{"lease",1,0,0,0,false,true,false,false,false,"","FAULT","FAULT",1650000ULL,NAN,NAN,-1041.3,0.14422667,3.59985595,0,checkpoints_10,sizeof(checkpoints_10)/sizeof(ExpectedCheckpoint)},
-{"feedback",1,0,0,0,false,false,true,false,false,"","FAULT","FAULT",1500000ULL,NAN,NAN,NAN,0.14422667,3.60008411,0,checkpoints_11,sizeof(checkpoints_11)/sizeof(ExpectedCheckpoint)},
-{"missed-tick",1,0,0,0,false,false,false,true,false,"","FAULT","",1530000ULL,NAN,NAN,-1045.95,0.14422667,3.6001245,0,checkpoints_12,sizeof(checkpoints_12)/sizeof(ExpectedCheckpoint)},
-{"overspeed",1,0,0,0,false,false,false,false,true,"","FAULT","FAULT",1500000ULL,NAN,NAN,-1043.48333333,0.14422667,57.68441647,0,checkpoints_13,sizeof(checkpoints_13)/sizeof(ExpectedCheckpoint)},
+{"forward",1,0,0,0,false,false,false,false,false,"","STOPPED","COMPLETED",38535000ULL,30.0,0.0,-0.06666667,0.14422667,0.00217543,0,checkpoints_0,sizeof(checkpoints_0)/sizeof(ExpectedCheckpoint),""},
+{"reverse",-1,0,0,0,false,false,false,false,false,"","STOPPED","COMPLETED",38535000ULL,-30.0,0.0,0.06666667,0.14422667,-0.00217543,0,checkpoints_1,sizeof(checkpoints_1)/sizeof(ExpectedCheckpoint),""},
+{"load",1,0.3,0,0,false,false,false,false,false,"","STOPPED","COMPLETED",38660000ULL,30.0,0.0,-0.06666667,0.43,-73.92024749,0,checkpoints_2,sizeof(checkpoints_2)/sizeof(ExpectedCheckpoint),""},
+{"saturation",1,0.75,0,0,false,false,false,false,false,"","FAULT","FAULT",45075000ULL,8.26547044,0.83333333,-700.35,0.8,-191.73722998,737,checkpoints_3,sizeof(checkpoints_3)/sizeof(ExpectedCheckpoint),"MOTION_DURATION"},
+{"backlash",1,0,1,0,false,false,false,false,false,"","STOPPED","COMPLETED",38535000ULL,30.0,0.0,-0.06666667,0.14422667,0.00217543,0,checkpoints_4,sizeof(checkpoints_4)/sizeof(ExpectedCheckpoint),""},
+{"reverse-backlash",-1,0,1,0,false,false,false,false,false,"","STOPPED","COMPLETED",38535000ULL,-30.0,0.0,0.06666667,0.14422667,-0.00217543,0,checkpoints_5,sizeof(checkpoints_5)/sizeof(ExpectedCheckpoint),""},
+{"noise",1,0,0,40,false,false,false,false,false,"","FAULT","FAULT",1040000ULL,NAN,NAN,-1059.36666667,0.774,5.77652104,0,checkpoints_6,sizeof(checkpoints_6)/sizeof(ExpectedCheckpoint),"OVERSPEED"},
+{"stall",1,0,0,0,true,false,false,false,false,"","FAULT","FAULT",1595000ULL,NAN,NAN,-1060.95,0.798,0.0,0,checkpoints_7,sizeof(checkpoints_7)/sizeof(ExpectedCheckpoint),"STALL"},
+{"stop",1,0,0,0,false,false,false,false,false,"STOP","STOPPED","CANCELLED",1500000ULL,NAN,NAN,-1045.8,0.14422667,3.60008411,0,checkpoints_8,sizeof(checkpoints_8)/sizeof(ExpectedCheckpoint),""},
+{"reset",1,0,0,0,false,false,false,false,false,"HELLO","DISARMED","",1500000ULL,NAN,NAN,NAN,0.14422667,3.60008411,0,checkpoints_9,sizeof(checkpoints_9)/sizeof(ExpectedCheckpoint),""},
+{"lease",1,0,0,0,false,true,false,false,false,"","FAULT","FAULT",1650000ULL,NAN,NAN,-1041.3,0.14422667,3.59985595,0,checkpoints_10,sizeof(checkpoints_10)/sizeof(ExpectedCheckpoint),"LEASE_EXPIRED"},
+{"feedback",1,0,0,0,false,false,true,false,false,"","FAULT","FAULT",1500000ULL,NAN,NAN,NAN,0.14422667,3.60008411,0,checkpoints_11,sizeof(checkpoints_11)/sizeof(ExpectedCheckpoint),"FEEDBACK"},
+{"missed-tick",1,0,0,0,false,false,false,true,false,"","FAULT","",1530000ULL,NAN,NAN,-1045.95,0.14422667,3.6001245,0,checkpoints_12,sizeof(checkpoints_12)/sizeof(ExpectedCheckpoint),"SIMULATION_NUMERICAL"},
+{"overspeed",1,0,0,0,false,false,false,false,true,"","FAULT","FAULT",1500000ULL,NAN,NAN,-1043.48333333,0.14422667,57.68441647,0,checkpoints_13,sizeof(checkpoints_13)/sizeof(ExpectedCheckpoint),"OVERSPEED"},
 };
 } // namespace qwp

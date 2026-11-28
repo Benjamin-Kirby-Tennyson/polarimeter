@@ -84,7 +84,7 @@ def run_case(case):
 def header(rows):
     lines=['#pragma once','namespace qwp {',
         'struct ExpectedCheckpoint {std::uint64_t time;double angle,velocity,duty,truth,integral;};',
-        'struct ExpectedMotionCase {const char* name;int direction;double load,backlash;int noise;bool stall,lease_loss,feedback_loss,missed,overspeed;const char* action;const char* state;const char* terminal;std::uint64_t end_time;double mean_speed,ripple,position_error,max_duty,coast;unsigned saturated;const ExpectedCheckpoint* checkpoints;std::size_t checkpoint_count;};']
+        'struct ExpectedMotionCase {const char* name;int direction;double load,backlash;int noise;bool stall,lease_loss,feedback_loss,missed,overspeed;const char* action;const char* state;const char* terminal;std::uint64_t end_time;double mean_speed,ripple,position_error,max_duty,coast;unsigned saturated;const ExpectedCheckpoint* checkpoints;std::size_t checkpoint_count;const char* faults;};']
     value=lambda x:'NAN' if x is None else str(x)
     for i,r in enumerate(rows):
         lines.append(f'inline const ExpectedCheckpoint checkpoints_{i}[]={{')
@@ -94,7 +94,7 @@ def header(rows):
     for i,r in enumerate(rows):
         c=r['fixture'];q=json.dumps
         values=[q(c['name']),str(c['direction']),str(c.get('load',0)),str(c.get('backlash',0)),str(c.get('noise',0))]+[str(c.get(k,False)).lower() for k in ('stall','lease_loss','feedback_loss','missed','overspeed')]+[q(c.get('action','')),q(r['phase'] or ''),q(r['terminal'] or ''),str(r['terminal_time_us'] or 0)+'ULL']
-        values += [value(r[k]) for k in ('mean_speed','speed_ripple','position_error','max_motor_duty','coast_deg')]+[str(r['saturated_cycles']),f'checkpoints_{i}',f'sizeof(checkpoints_{i})/sizeof(ExpectedCheckpoint)']
+        values += [value(r[k]) for k in ('mean_speed','speed_ripple','position_error','max_motor_duty','coast_deg')]+[str(r['saturated_cycles']),f'checkpoints_{i}',f'sizeof(checkpoints_{i})/sizeof(ExpectedCheckpoint)',q('|'.join(r['faults']))]
         lines.append('{'+','.join(values)+'},')
     return '\n'.join(lines+['};','} // namespace qwp',''])
 
